@@ -19,7 +19,8 @@
   };
 
   const masonry = document.querySelector('[data-masonry]');
-  if (!masonry) return;
+  const viewer = document.getElementById('viewer');
+  if (!viewer) return;
 
   // ---------- Категории ----------
   const renderCategories = () => {
@@ -125,7 +126,6 @@
   };
 
   // ---------- Просмотр работы ----------
-  const viewer = document.getElementById('viewer');
   const stage = viewer.querySelector('[data-stage]');
   const panel = viewer.querySelector('[data-panel]');
   const relatedMobile = viewer.querySelector('[data-related-mobile]');
@@ -207,6 +207,7 @@
     backBtn.focus({ preventScroll: true });
   };
 
+  const pageTitle = document.title;
   const close = (push = true) => {
     if (!openId) return;
     openId = null;
@@ -215,7 +216,7 @@
     expandBtn.setAttribute('aria-pressed', 'false');
     stage.innerHTML = '';
     document.body.classList.remove('viewer-open');
-    document.title = 'Оля Синякова — веб-дизайнер';
+    document.title = pageTitle;
     if (push) history.pushState({}, '', location.pathname);
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   };
@@ -237,7 +238,7 @@
     expandBtn.setAttribute('aria-label', on ? 'Свернуть изображение' : 'Развернуть изображение');
   };
 
-  masonry.addEventListener('click', (e) => {
+  masonry?.addEventListener('click', (e) => {
     const a = e.target.closest('[data-work]');
     if (!a || e.metaKey || e.ctrlKey) return;
     e.preventDefault();
@@ -278,10 +279,12 @@
   window.openWork = (id) => open(id);
 
   // ---------- Старт ----------
-  renderCategories();
-  syncGridButtons();
-  renderGrid();
-  mqMobile.addEventListener('change', renderGrid);
+  if (masonry) {
+    renderCategories();
+    syncGridButtons();
+    renderGrid();
+    mqMobile.addEventListener('change', renderGrid);
+  }
   const initial = new URLSearchParams(location.search).get('work');
   if (initial) open(initial, false);
 })();

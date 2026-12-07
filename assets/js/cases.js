@@ -15,6 +15,22 @@
     : `<img class="${cls}" src="${esc(m.src)}" alt="" width="${m.w}" height="${m.h}" ${opts}>`;
   const brand = (p) => `<span class="brand-mark" style="background:${esc(p.brandColor || '#2a2a2a')};color:${darkText(p.brandColor) ? '#0a0a0a' : '#e5e5e5'}" aria-hidden="true">${esc(initial(p.client || p.title))}</span>`;
 
+  const latest = document.querySelector('[data-latest-projects]');
+  if (latest) {
+    const categories = new Map((window.CATEGORIES || []).map((c) => [c.key, c.label]));
+    latest.innerHTML = ORDER.slice(0, 5).map((id) => {
+      const project = P[id];
+      const media = Object.values(project.media);
+      const cover = project.media[project.case.cover] || media[0];
+      const category = project.cats.map((key) => categories.get(key)).filter(Boolean).join(' · ');
+      return `<a class="latest-card" href="case.html?p=${encodeURIComponent(id)}">
+        ${cover ? `<img class="latest-cover" src="${esc(cover.thumb || cover.src)}" alt="" loading="lazy" decoding="async">` : ''}
+        <span class="latest-top"><span>${esc(category)}</span><span class="latest-arrow" aria-hidden="true">↗</span></span>
+        <span class="latest-name">${esc(project.title)}</span>
+      </a>`;
+    }).join('') || '<p>Кейсы скоро появятся.</p>';
+  }
+
   // ---------- Список кейсов ----------
   const grid = document.querySelector('[data-cases]');
   if (grid) {

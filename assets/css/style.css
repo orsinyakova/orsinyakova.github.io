@@ -761,10 +761,12 @@ body.viewer-open { overflow: hidden; }
 .hero-line--2 { align-self: flex-end; margin-top: .02em; }
 .hero-letter { display: inline-block; }
 
-.hero-strip {
+.hero-strip, .latest-grid {
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
-  margin-top: clamp(24px, 4svh, 48px);
   padding-inline: var(--page-padding);
+}
+.hero-strip {
+  margin-top: clamp(24px, 4svh, 48px);
 }
 .hero-frame {
   position: relative; display: block; overflow: hidden;
@@ -834,18 +836,17 @@ body.viewer-open { overflow: hidden; }
 }
 html.intro-lock, html.intro-lock body { overflow: hidden; }
 
-@media (max-width: 1024px) {
-  .hero-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-}
 @media (max-width: 768px) {
   .hero { padding-top: 72px; min-height: 0; margin-bottom: 40px; }
   .hero-name { --hero-size: 22vw; }
-  .hero-strip {
+  .hero-strip, .latest-grid {
     display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory;
-    margin-top: 28px; scrollbar-width: none;
+    scrollbar-width: none;
+    scroll-padding-inline: var(--page-padding);
   }
-  .hero-strip::-webkit-scrollbar { display: none; }
-  .hero-frame { flex: 0 0 42vw; scroll-snap-align: start; }
+  .hero-strip { margin-top: 28px; }
+  .latest-grid::-webkit-scrollbar, .hero-strip::-webkit-scrollbar { display: none; }
+  .hero-frame, .latest-card { flex: 0 0 42vw; scroll-snap-align: start; }
   .hero-frame-cap { display: none; }
   .hero-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; }
   .hero-meta-center { display: none; }
@@ -981,4 +982,74 @@ body.menu-open .hero-corners i { z-index: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .about-track { animation: none; }
+}
+
+/* Витрина кейсов продолжает колонки ленты первого экрана. */
+.latest { scroll-margin-top: 84px; }
+.latest-heading {
+  margin-inline: var(--page-padding);
+  border-top: 1px solid var(--color-surface-40);
+  padding-block: clamp(16px, 2.5vw, 36px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.latest-heading h1 {
+  margin: 0;
+  font-size: clamp(24px, 3.2vw, 46px);
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+.latest-archive {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.latest-card {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(14px, 1.4vw, 22px);
+  background: #222;
+  color: white;
+}
+.latest-cover, .latest-card::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.latest-cover {
+  object-fit: cover;
+  z-index: -2;
+  transition: transform .45s var(--hover-ease);
+}
+.latest-card::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(0,0,0,.78), transparent 32%, transparent 43%, rgba(0,0,0,.92));
+}
+.latest-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 14px; }
+.latest-arrow { font-size: 20px; line-height: 1; }
+.latest-name { font-size: clamp(18px, 1.85vw, 28px); line-height: 1.06; letter-spacing: -.025em; overflow-wrap: anywhere; text-wrap: balance; }
+.latest-card:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .latest-card:hover .latest-cover, .latest-card:focus-visible .latest-cover { transform: scale(1.045); }
+}
+@media (max-width: 768px) {
+  .latest-heading { align-items: baseline; }
+  .latest-archive { font-size: 14px; }
+  .latest-card { min-height: 232px; }
+  .latest-top { flex-wrap: wrap-reverse; }
 }

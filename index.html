@@ -156,52 +156,13 @@
     <div class="intro" data-intro aria-hidden="true"></div>
 
     <main class="main" id="main">
-      <div class="gallery">
-
-        <!-- Фильтры: десктоп -->
-        <div class="filters desktop-only">
-          <div class="separator"></div>
-          <section class="layout-grid-3 controls">
-            <div class="control">
-              <p class="caption">Раздел</p>
-              <h1 class="display-title"><a class="title-active" href="index.html" aria-current="page">Галерея</a><span class="title-muted">/</span><a class="title-muted interactive-muted" href="cases.html">Кейсы</a></h1>
-            </div>
-            <div class="control">
-              <p class="caption">Категория</p>
-              <div class="cat-columns" data-categories></div>
-            </div>
-            <div class="control">
-              <p class="caption">Сетка</p>
-              <div class="grid-options" role="group" aria-label="Количество колонок">
-                <button type="button" data-cols="3" aria-pressed="false">3</button>
-                <button type="button" data-cols="5" aria-pressed="false">5</button>
-                <button type="button" data-cols="7" aria-pressed="false">7</button>
-              </div>
-            </div>
-          </section>
+      <section class="latest" id="projects" aria-labelledby="latest-title">
+        <div class="latest-heading">
+          <h1 id="latest-title">Последние проекты</h1>
+          <a class="latest-archive" href="cases.html">Смотреть архив</a>
         </div>
-
-        <!-- Фильтры: мобильные -->
-        <div class="filters-mobile mobile-only">
-          <div class="separator-block">
-            <div class="separator"></div>
-            <div class="control control--pad">
-              <p class="caption">Раздел</p>
-              <h1 class="display-title"><a class="title-active" href="index.html" aria-current="page">Галерея</a><span class="title-muted">/</span><a class="title-muted interactive-muted" href="cases.html">Кейсы</a></h1>
-            </div>
-          </div>
-          <div class="separator-block">
-            <div class="separator"></div>
-            <div class="control control--pad">
-              <p class="caption">Категория</p>
-              <div class="cat-columns" data-categories></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Сетка работ -->
-        <div class="masonry" data-masonry aria-live="polite"></div>
-      </div>
+        <div class="latest-grid" data-latest-projects></div>
+      </section>
     </main>
 
     <!-- Просмотр работы -->
@@ -224,6 +185,7 @@
   </div>
   <script src="assets/js/header.js" defer></script>
   <script src="assets/js/works.js" defer></script>
+  <script src="assets/js/cases.js" defer></script>
   <script src="assets/js/gallery.js" defer></script>
   <script src="assets/js/hero.js" defer></script>
 </body>
