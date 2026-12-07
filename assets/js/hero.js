@@ -39,7 +39,7 @@
     const avail = nameEl.clientWidth;
     const w = line2.getBoundingClientRect().width;
     const byWidth = (avail / w) * 100;
-    const byHeight = mqMobile.matches ? Math.min(115, window.innerWidth * 0.22) : Math.min(194, window.innerHeight * 0.25);
+    const byHeight = mqMobile.matches ? Math.min(115, window.innerWidth * 0.22) : Math.min(190, window.innerHeight * 0.23);
     nameEl.style.setProperty('--hero-size', `${Math.floor(Math.min(byWidth, byHeight))}px`);
   };
 
