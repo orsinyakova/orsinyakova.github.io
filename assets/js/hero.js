@@ -2,26 +2,24 @@
   const hero = document.querySelector('[data-hero]');
   if (!hero) return;
   const nameEl = hero.querySelector('[data-hero-name]');
-  const strip = hero.querySelector('[data-hero-strip]');
   const intro = document.querySelector('[data-intro]');
   const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mqMobile = window.matchMedia('(max-width: 768px)');
-  const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-
-  // ---------- Лента: моё видео + 4 работы из админки ----------
-  const items = window.HERO || [];
-  strip.innerHTML =
-    `<div class="hero-frame" style="--i:0"><video src="assets/video/me.mp4" poster="assets/video/me-poster.jpg" muted loop playsinline ${reduce ? '' : 'autoplay'} aria-label="Оля Синякова, видео-селфи в горах"></video></div>` +
-    items.map((w, i) => `<a class="hero-frame" style="--i:${i + 1}" href="?work=${encodeURIComponent(w.id)}" data-hero-work="${esc(w.id)}">
-      <img src="${esc(w.type === 'video' ? w.thumb : w.thumb || w.src)}" alt="${esc(w.title)}" decoding="async">
-      <span class="hero-frame-cap">${esc(w.title)}</span></a>`).join('');
-  strip.addEventListener('click', (e) => {
-    const a = e.target.closest('[data-hero-work]');
-    if (!a || e.metaKey || e.ctrlKey || !window.openWork) return;
-    e.preventDefault();
-    window.openWork(a.dataset.heroWork);
+  const video = hero.querySelector('[data-hero-video]');
+  const videoToggle = hero.querySelector('[data-hero-video-toggle]');
+  const updateVideoToggle = () => {
+    const playing = !video.paused && !video.ended;
+    videoToggle.classList.toggle('is-playing', playing);
+    videoToggle.setAttribute('aria-label', playing ? 'Приостановить видео' : 'Воспроизвести видео');
+  };
+  video.addEventListener('play', updateVideoToggle);
+  video.addEventListener('pause', updateVideoToggle);
+  videoToggle.addEventListener('click', () => {
+    if (video.paused) video.play().catch(updateVideoToggle);
+    else video.pause();
   });
+  videoToggle.hidden = false;
 
   // ---------- Часы ----------
   const clock = hero.querySelector('[data-clock]');
@@ -38,10 +36,10 @@
   const line2 = nameEl.querySelector('.hero-line--2');
   const fit = () => {
     nameEl.style.setProperty('--hero-size', '100px');
-    const avail = nameEl.clientWidth - parseFloat(getComputedStyle(nameEl).paddingLeft) * 2;
+    const avail = nameEl.clientWidth;
     const w = line2.getBoundingClientRect().width;
     const byWidth = (avail / w) * 100;
-    const byHeight = mqMobile.matches ? Infinity : window.innerHeight * 0.27;
+    const byHeight = mqMobile.matches ? Math.min(115, window.innerWidth * 0.22) : Math.min(194, window.innerHeight * 0.25);
     nameEl.style.setProperty('--hero-size', `${Math.floor(Math.min(byWidth, byHeight))}px`);
   };
 
@@ -109,8 +107,10 @@
   });
 
   const reveal = () => {
+    hero.classList.remove('is-intro');
     hero.classList.add('is-revealed');
     fit(); measure(); update();
+    if (!reduce && window.scrollY < hero.offsetHeight / 2) video.play().catch(updateVideoToggle);
   };
 
   // ---------- Заставка: буквенная сетка → имя ----------
@@ -119,6 +119,7 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   const playIntro = async () => {
+    hero.classList.add('is-intro');
     root.classList.add('intro-lock');
     intro.classList.add('is-on');
     fit();
@@ -187,7 +188,6 @@
     await wait(260); if (done) return;
 
     // 4. буквы слетаются в большое имя
-    hero.classList.add('is-measuring');
     const heroSize = parseFloat(getComputedStyle(nameEl).fontSize);
     const flies = word.map((ch, i) => {
       const cell = cells[targets[i]];
@@ -219,7 +219,6 @@
     try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
     const deep = new URLSearchParams(location.search).has('work');
     if (reduce || seen || deep || window.scrollY > 10) {
-      if (reduce) hero.style.setProperty('--no-anim', '1');
       reveal();
       return;
     }

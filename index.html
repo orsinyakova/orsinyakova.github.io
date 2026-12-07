@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="preload" href="assets/fonts/InterTight-Variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=project-grid">
+  <link rel="stylesheet" href="assets/css/style.css?v=portrait">
 </head>
 <body>
   <div class="page has-hero">
@@ -88,12 +88,6 @@
           <span>Меню</span>
         </button>
       </div>
-      <!-- Маленькое видео под именем -->
-      <div class="header-video">
-        <video class="header-video-media" src="assets/video/me.mp4" poster="assets/video/me-poster.jpg"
-               width="360" height="450" muted loop playsinline autoplay preload="metadata"
-               aria-label="Оля Синякова, видео-селфи в горах"></video>
-      </div>
     </header>
 
     <!-- Мобильное меню -->
@@ -140,11 +134,20 @@
     <!-- Первый экран -->
     <section class="hero" data-hero aria-label="Оля Синякова, веб-дизайнер">
       <div class="hero-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="hero-name" data-hero-name role="img" aria-label="Оля Синякова">
-        <span class="hero-line hero-line--1" aria-hidden="true">Оля</span>
-        <span class="hero-line hero-line--2" aria-hidden="true">Синякова</span>
+      <div class="hero-composition">
+        <h1 class="hero-name" data-hero-name aria-label="Оля Синякова">
+          <span class="hero-line hero-line--1" aria-hidden="true">Оля</span>
+          <span class="hero-line hero-line--2" aria-hidden="true">Синякова</span>
+        </h1>
+        <div class="hero-portrait">
+          <video src="assets/video/me.mp4" poster="assets/video/me-poster.jpg"
+                 width="360" height="450" muted loop playsinline preload="none"
+                 aria-label="Оля Синякова в горах" data-hero-video></video>
+          <button type="button" class="hero-video-toggle" aria-label="Воспроизвести видео" data-hero-video-toggle hidden>
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
-      <div class="hero-strip" data-hero-strip></div>
       <div class="hero-meta layout-grid-3">
         <p class="caption">Веб-дизайнер</p>
         <p class="caption hero-meta-center">Сайты и&nbsp;лендинги, а&nbsp;также айдентика, мерч и&nbsp;графика</p>
@@ -158,7 +161,7 @@
     <main class="main" id="main">
       <section class="latest" id="projects" aria-labelledby="latest-title">
         <div class="latest-heading">
-          <h1 id="latest-title">Последние проекты</h1>
+          <h2 id="latest-title">Последние проекты</h2>
           <a class="latest-archive" href="cases.html">Смотреть архив</a>
         </div>
         <div class="latest-categories" role="group" aria-label="Категории проектов" data-latest-categories></div>
@@ -189,6 +192,6 @@
   <script src="assets/js/works.js" defer></script>
   <script src="assets/js/cases.js?v=project-grid" defer></script>
   <script src="assets/js/gallery.js" defer></script>
-  <script src="assets/js/hero.js" defer></script>
+  <script src="assets/js/hero.js?v=portrait" defer></script>
 </body>
 </html>
