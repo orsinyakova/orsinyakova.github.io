@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="preload" href="assets/fonts/InterTight-Variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=project-grid">
 </head>
 <body>
   <div class="page has-hero">
@@ -161,7 +161,9 @@
           <h1 id="latest-title">Последние проекты</h1>
           <a class="latest-archive" href="cases.html">Смотреть архив</a>
         </div>
-        <div class="latest-grid" data-latest-projects></div>
+        <div class="latest-categories" role="group" aria-label="Категории проектов" data-latest-categories></div>
+        <div class="latest-grid" id="latest-grid" data-latest-projects></div>
+        <p class="latest-status" role="status" data-latest-status></p>
       </section>
     </main>
 
@@ -185,7 +187,7 @@
   </div>
   <script src="assets/js/header.js" defer></script>
   <script src="assets/js/works.js" defer></script>
-  <script src="assets/js/cases.js" defer></script>
+  <script src="assets/js/cases.js?v=project-grid" defer></script>
   <script src="assets/js/gallery.js" defer></script>
   <script src="assets/js/hero.js" defer></script>
 </body>

@@ -1,6 +1,7 @@
 (() => {
   const P = window.PROJECTS || {};
-  const ORDER = (window.PROJECT_ORDER || Object.keys(P)).filter((id) => P[id] && P[id].case);
+  const projectOrder = window.PROJECT_ORDER || Object.keys(P);
+  const ORDER = projectOrder.filter((id) => P[id]?.case);
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const paras = (t) => String(t || '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,18 +18,56 @@
 
   const latest = document.querySelector('[data-latest-projects]');
   if (latest) {
-    const categories = new Map((window.CATEGORIES || []).map((c) => [c.key, c.label]));
-    latest.innerHTML = ORDER.slice(0, 5).map((id) => {
+    const filters = document.querySelector('[data-latest-categories]');
+    const status = document.querySelector('[data-latest-status]');
+    const projects = projectOrder.filter((id) => P[id]?.case || P[id]?.site);
+    const categories = (window.CATEGORIES || []).filter(({ key }) =>
+      projects.some((id) => P[id].cats.includes(key))
+    );
+    const websiteIndex = categories.findIndex(({ key }) => key === 'web');
+    if (websiteIndex > 0) categories.unshift(...categories.splice(websiteIndex, 1));
+
+    const renderCard = (id) => {
       const project = P[id];
-      const media = Object.values(project.media);
-      const cover = project.media[project.case.cover] || media[0];
-      const category = project.cats.map((key) => categories.get(key)).filter(Boolean).join(' · ');
-      return `<a class="latest-card" href="case.html?p=${encodeURIComponent(id)}">
-        ${cover ? `<img class="latest-cover" src="${esc(cover.thumb || cover.src)}" alt="" loading="lazy" decoding="async">` : ''}
-        <span class="latest-top"><span>${esc(category)}</span><span class="latest-arrow" aria-hidden="true">↗</span></span>
-        <span class="latest-name">${esc(project.title)}</span>
-      </a>`;
-    }).join('') || '<p>Кейсы скоро появятся.</p>';
+      const featured = (window.HERO || []).find((item) => item.p === id);
+      const caseCover = project.media[project.case?.cover];
+      const cover = caseCover?.type === 'image' ? caseCover : featured || caseCover || Object.values(project.media)[0];
+      const link = project.case ? `case.html?p=${encodeURIComponent(id)}` : project.site;
+      const action = project.case ? 'Смотреть кейс' : 'Смотреть сайт';
+      const services = (project.services || []).join(', ');
+
+      return `<article class="latest-card">
+        <a class="latest-link" href="${esc(link)}" aria-labelledby="latest-name-${esc(id)} latest-action-${esc(id)}">
+          <div class="latest-cover">
+            ${cover ? `<img src="${esc(cover.thumb || cover.src)}" alt="" loading="lazy" decoding="async">` : ''}
+          </div>
+          <div class="latest-card-heading">
+            <h2 class="latest-name" id="latest-name-${esc(id)}">${esc(project.title)}</h2>
+            <span class="latest-action" id="latest-action-${esc(id)}">${action}</span>
+          </div>
+        </a>
+        ${project.year ? `<p class="latest-detail">Год разработки: ${esc(project.year)}</p>` : ''}
+        ${services ? `<p class="latest-detail">${esc(services)}</p>` : ''}
+      </article>`;
+    };
+
+    const render = (key) => {
+      const selected = key ? projects.filter((id) => P[id].cats.includes(key)) : projects;
+      latest.innerHTML = selected.map(renderCard).join('') || '<p>Проекты скоро появятся.</p>';
+      status.textContent = `Проектов в подборке: ${selected.length}`;
+      filters.querySelectorAll('button').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.category === key));
+      });
+    };
+
+    filters.innerHTML = categories.map(({ key, label }) => `
+      <button class="latest-filter" type="button" data-category="${esc(key)}" aria-controls="latest-grid">${esc(label)}</button>
+    `).join('');
+    filters.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (button && button.getAttribute('aria-pressed') !== 'true') render(button.dataset.category);
+    });
+    render(categories[0]?.key);
   }
 
   // ---------- Список кейсов ----------
