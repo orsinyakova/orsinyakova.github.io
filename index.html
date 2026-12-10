@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#f9f9f9">
   <link rel="preload" href="assets/fonts/InterTight-Variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=hero-leading">
+  <link rel="stylesheet" href="assets/css/style.css?v=category-picker">
 </head>
 <body>
   <div class="page has-hero">
@@ -163,12 +163,10 @@
     <div class="intro" data-intro aria-hidden="true"></div>
 
     <main class="main" id="main">
-      <section class="latest" id="projects" aria-labelledby="latest-title">
-        <div class="latest-heading">
-          <h2 id="latest-title">Последние проекты</h2>
-          <a class="latest-archive" href="cases.html">Смотреть архив</a>
+      <section class="latest" id="projects" aria-label="Портфолио">
+        <div class="latest-category-picker" data-latest-category-picker hidden>
+          <select class="latest-category" aria-label="Категория проектов" aria-controls="latest-grid" data-latest-category></select>
         </div>
-        <div class="latest-categories" role="group" aria-label="Категории проектов" data-latest-categories></div>
         <div class="latest-grid" id="latest-grid" data-latest-projects></div>
         <p class="latest-status" role="status" data-latest-status></p>
       </section>
@@ -194,7 +192,7 @@
   </div>
   <script src="assets/js/header.js" defer></script>
   <script src="assets/js/works.js" defer></script>
-  <script src="assets/js/cases.js?v=project-grid" defer></script>
+  <script src="assets/js/cases.js?v=category-picker" defer></script>
   <script src="assets/js/gallery.js" defer></script>
   <script src="assets/js/hero.js?v=light" defer></script>
 </body>

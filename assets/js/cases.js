@@ -18,7 +18,8 @@
 
   const latest = document.querySelector('[data-latest-projects]');
   if (latest) {
-    const filters = document.querySelector('[data-latest-categories]');
+    const categoryPicker = document.querySelector('[data-latest-category-picker]');
+    const categorySelect = document.querySelector('[data-latest-category]');
     const status = document.querySelector('[data-latest-status]');
     const projects = projectOrder.filter((id) => P[id]?.case || P[id]?.site);
     const categories = (window.CATEGORIES || []).filter(({ key }) =>
@@ -55,18 +56,13 @@
       const selected = key ? projects.filter((id) => P[id].cats.includes(key)) : projects;
       latest.innerHTML = selected.map(renderCard).join('') || '<p>Проекты скоро появятся.</p>';
       status.textContent = `Проектов в подборке: ${selected.length}`;
-      filters.querySelectorAll('button').forEach((button) => {
-        button.setAttribute('aria-pressed', String(button.dataset.category === key));
-      });
     };
 
-    filters.innerHTML = categories.map(({ key, label }) => `
-      <button class="latest-filter" type="button" data-category="${esc(key)}" aria-controls="latest-grid">${esc(label)}</button>
-    `).join('');
-    filters.addEventListener('click', (event) => {
-      const button = event.target.closest('button');
-      if (button && button.getAttribute('aria-pressed') !== 'true') render(button.dataset.category);
-    });
+    categorySelect.innerHTML = categories.map(({ key, label }) =>
+      `<option value="${esc(key)}">${esc(label)}</option>`
+    ).join('');
+    categorySelect.addEventListener('change', () => render(categorySelect.value));
+    categoryPicker.hidden = !categories.length;
     render(categories[0]?.key);
   }
 

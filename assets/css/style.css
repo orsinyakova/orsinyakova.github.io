@@ -1069,45 +1069,41 @@ body.menu-open .hero-corners i { z-index: 1; }
 
 /* Последние проекты */
 .latest { scroll-margin-top: 84px; }
-.latest-heading {
-  margin-inline: var(--page-padding);
-  padding-bottom: clamp(16px, 2.5vw, 36px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+.latest-category-picker {
+  position: relative;
+  width: fit-content;
+  margin: 0 var(--page-padding) 16px;
 }
-.latest-heading h2 {
-  margin: 0;
-  font-size: clamp(24px, 3.2vw, 46px);
-  font-weight: 450;
-  line-height: 1;
-  letter-spacing: -.045em;
-}
-.latest-archive {
-  display: inline-flex;
-  align-items: center;
+.latest-category {
+  display: block;
+  appearance: none;
+  field-sizing: content;
   min-height: 44px;
-  white-space: nowrap;
-  text-decoration: underline;
-  text-underline-offset: .22em;
-}
-.latest-categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 var(--page-padding) 24px;
-}
-.latest-filter {
-  min-height: 44px;
-  padding: 8px 16px;
-  border: 1px solid var(--color-control-border);
-  border-radius: 70px;
+  min-width: 44px;
+  padding: 0 24px 0 0;
+  border: 0;
+  border-radius: 0;
   background: transparent;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
 }
-.latest-filter:hover { background: var(--color-surface); }
-.latest-filter[aria-pressed="true"] { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
+.latest-category-picker::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-75%) rotate(45deg);
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  .latest-category { appearance: auto; padding: 0; }
+  .latest-category-picker::after { display: none; }
+}
 .latest-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1153,12 +1149,9 @@ body.menu-open .hero-corners i { z-index: 1; }
   .latest-link:hover img { transform: scale(1.035); }
 }
 @media (max-width: 768px) {
-  .latest-heading { align-items: baseline; }
-  .latest-archive { font-size: 14px; }
   .latest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
   .latest-card-heading { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 540px) {
   .latest-grid { grid-template-columns: 1fr; }
-  .latest-filter { padding-inline: 12px; }
 }
