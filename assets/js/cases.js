@@ -147,7 +147,11 @@
   if (root) {
     const id = new URLSearchParams(location.search).get('p');
     const p = P[id];
-    if (!p || !p.case) {
+    if (!p?.case) {
+      if (/^https?:\/\//i.test(p?.site || '')) {
+        location.replace(p.site);
+        return;
+      }
       root.innerHTML = `<div class="case-missing"><p class="display-title">Кейс не&nbsp;найден</p><a class="animated-underline animated-underline-active" href="cases.html">Все кейсы</a></div>`;
       return;
     }
