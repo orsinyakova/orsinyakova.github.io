@@ -61,6 +61,16 @@
           "h": 542,
           "gallery": false,
           "hero": false
+        },
+        {
+          "id": "card-preview",
+          "type": "image",
+          "src": "assets/works/kontur-card-preview.webp",
+          "thumb": "assets/works/kontur-card-preview.webp",
+          "w": 1200,
+          "h": 1200,
+          "gallery": false,
+          "hero": false
         }
       ],
       "case": {

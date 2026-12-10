@@ -34,7 +34,8 @@
       const project = P[id];
       const featured = (window.HERO || []).find((item) => item.p === id);
       const caseCover = project.media[project.case?.cover];
-      const cover = caseCover?.type === 'image' ? caseCover : featured || caseCover || Object.values(project.media)[0];
+      const cardPreview = project.media['card-preview'];
+      const cover = cardPreview || (caseCover?.type === 'image' ? caseCover : featured || caseCover || Object.values(project.media)[0]);
       const link = project.case ? `case.html?p=${encodeURIComponent(id)}` : project.site;
       const action = project.case ? 'Смотреть кейс' : 'Смотреть сайт';
       const services = (project.services || []).join(', ');
