@@ -823,14 +823,6 @@ body.viewer-open { overflow: hidden; }
   line-height: 1.16;
   letter-spacing: -.025em;
 }
-.hero-description-note {
-  display: block;
-  margin-top: 8px;
-  color: var(--color-text-muted);
-  font-size: 20px;
-  line-height: 24px;
-  letter-spacing: -.01em;
-}
 .hero-name {
   grid-area: name;
   align-self: start;
@@ -939,7 +931,6 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
     gap: 24px;
     padding-top: 24px;
   }
-  .hero-description-note { font-size: 16px; line-height: 20px; }
   .hero-name { --hero-size: min(18vw, 113px); }
   .hero-portrait { width: min(84%, 360px); }
   .hero-meta { text-align: left; }
