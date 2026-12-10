@@ -114,11 +114,25 @@ button { font: inherit; color: inherit; }
 
 /* ===== Шапка ===== */
 .site-header { position: relative; z-index: 290; padding-top: 15px; }
-.header-inner { align-items: center; min-height: 37px; }
+.header-inner {
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, 4fr) minmax(max-content, 1fr);
+  column-gap: 16px;
+  align-items: center;
+  min-height: 37px;
+}
 .header-logo { justify-self: start; }
 
-.header-nav { display: flex; gap: 4px; }
-.header-nav-item { display: inline-flex; }
+.header-nav {
+  width: min(100%, 768px);
+  justify-self: center;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: center;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.nav-unavailable { color: var(--color-text-muted); }
 
 .contacts { grid-column: 3; justify-self: end; position: relative; }
 .contacts-button {
@@ -251,7 +265,15 @@ body.menu-open .header-video { visibility: hidden; }
 .overlay-panel .menu-intro { gap: 8px; }
 .overlay-panel .menu-heading { font-size: 34px; line-height: 37px; letter-spacing: -.68px; }
 .overlay-panel .menu-sections { gap: 30px; }
-.menu-links--big a { font-size: 34px; line-height: 40px; letter-spacing: -.68px; padding-bottom: .1em; }
+.menu-links--big { gap: 8px; }
+.menu-links--big > :is(a, .nav-unavailable) {
+  max-width: 100%;
+  min-height: 44px;
+  font-size: 34px;
+  line-height: 40px;
+  letter-spacing: -.68px;
+  padding-bottom: 4px;
+}
 .menu-links--big .animated-underline::after { bottom: 0; }
 body.menu-open { overflow: hidden; }
 
