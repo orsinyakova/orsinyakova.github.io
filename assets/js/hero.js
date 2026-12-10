@@ -21,13 +21,6 @@
   });
   videoToggle.hidden = false;
 
-  // ---------- Часы ----------
-  const clock = hero.querySelector('[data-clock]');
-  const tick = () => {
-    clock.textContent = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Moscow' }).format(new Date());
-  };
-  tick(); setInterval(tick, 20000);
-
   // ---------- Имя: буквы в спанах и подгонка по ширине ----------
   nameEl.querySelectorAll('.hero-line').forEach((line) => {
     line.innerHTML = [...line.textContent].map((ch) => `<span class="hero-letter">${ch}</span>`).join('');

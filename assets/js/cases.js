@@ -19,7 +19,9 @@
   const latest = document.querySelector('[data-latest-projects]');
   if (latest) {
     const categoryPicker = document.querySelector('[data-latest-category-picker]');
-    const categorySelect = document.querySelector('[data-latest-category]');
+    const categoryToggle = document.querySelector('[data-latest-category-toggle]');
+    const categoryLabel = document.querySelector('[data-latest-category-label]');
+    const categoryOptions = document.querySelector('[data-latest-category-options]');
     const status = document.querySelector('[data-latest-status]');
     const projects = projectOrder.filter((id) => P[id]?.case || P[id]?.site);
     const categories = (window.CATEGORIES || []).filter(({ key }) =>
@@ -58,12 +60,50 @@
       status.textContent = `Проектов в подборке: ${selected.length}`;
     };
 
-    categorySelect.innerHTML = categories.map(({ key, label }) =>
-      `<option value="${esc(key)}">${esc(label)}</option>`
+    categoryOptions.innerHTML = categories.map(({ key, label }) =>
+      `<button class="latest-category-option" type="button" data-category="${esc(key)}" aria-pressed="false" aria-controls="latest-grid">${esc(label)}</button>`
     ).join('');
-    categorySelect.addEventListener('change', () => render(categorySelect.value));
-    categoryPicker.hidden = !categories.length;
-    render(categories[0]?.key);
+    const choices = [...categoryOptions.querySelectorAll('button')];
+
+    const setOpen = (open) => {
+      categoryOptions.hidden = !open;
+      categoryToggle.setAttribute('aria-expanded', String(open));
+    };
+
+    const selectCategory = (choice) => {
+      categoryLabel.textContent = choice.textContent;
+      categoryToggle.setAttribute('aria-label', `${choice.textContent}, категория проектов`);
+      choices.forEach((item) => item.setAttribute('aria-pressed', String(item === choice)));
+      render(choice.dataset.category);
+    };
+
+    categoryToggle.addEventListener('click', () => setOpen(categoryOptions.hidden));
+    categoryOptions.addEventListener('click', (event) => {
+      const choice = event.target.closest('button[data-category]');
+      if (!choice) return;
+      if (choice.getAttribute('aria-pressed') !== 'true') selectCategory(choice);
+      categoryToggle.focus({ preventScroll: true });
+      setOpen(false);
+    });
+    categoryPicker.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || categoryOptions.hidden) return;
+      event.preventDefault();
+      categoryToggle.focus({ preventScroll: true });
+      setOpen(false);
+    });
+    categoryPicker.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !categoryPicker.contains(event.relatedTarget)) setOpen(false);
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (!categoryOptions.hidden && !categoryPicker.contains(event.target)) setOpen(false);
+    });
+
+    if (choices.length) {
+      selectCategory(choices[0]);
+      categoryPicker.hidden = false;
+    } else {
+      render();
+    }
   }
 
   // ---------- Список кейсов ----------
