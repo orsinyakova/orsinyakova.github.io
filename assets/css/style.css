@@ -820,7 +820,7 @@ body.viewer-open { overflow: hidden; }
   grid-area: description;
   align-self: end;
   font-size: clamp(20px, 2.25vw, 32px);
-  line-height: 1.16;
+  line-height: 1.1;
   letter-spacing: -.025em;
 }
 .hero-name {
@@ -832,13 +832,12 @@ body.viewer-open { overflow: hidden; }
   min-width: 0;
   margin: 0;
   font-size: var(--hero-size);
-  line-height: .87;
+  line-height: .84;
   letter-spacing: -.04em;
   font-weight: 400;
   transform-origin: 0 0;
 }
 .hero-line { display: block; white-space: nowrap; }
-.hero-line--2 { margin-top: .06em; }
 .hero-letter { display: inline-block; }
 .hero-portrait {
   grid-area: portrait;
