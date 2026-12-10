@@ -173,10 +173,12 @@
     await wait(750); if (done) return;
 
     // 2. загораются буквы имени
+    const ghostColor = getComputedStyle(cells[0]).color;
+    const nameColor = getComputedStyle(nameEl).color;
     for (let i = 0; i < word.length; i++) {
       const c = cells[targets[i]];
       c.dataset.lock = '1'; c.textContent = word[i];
-      c.animate([{ color: 'rgba(229,229,229,.2)', filter: 'blur(.4px)' }, { color: '#e5e5e5', filter: 'blur(0)' }], { duration: 220, fill: 'forwards' });
+      c.animate([{ color: ghostColor, filter: 'blur(.4px)' }, { color: nameColor, filter: 'blur(0)' }], { duration: 220, fill: 'forwards' });
       await wait(45); if (done) return;
     }
     await wait(250); if (done) return;
@@ -206,7 +208,7 @@
         { transform: `translate(${to.left}px, ${to.top}px) scale(1)` },
       ], { duration: 720, delay: i * 25, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
     });
-    intro.animate([{ backgroundColor: 'rgba(10,10,10,1)' }, { backgroundColor: 'rgba(10,10,10,0)' }], { duration: 500, delay: 450, fill: 'forwards' });
+    intro.animate([{ backgroundColor: getComputedStyle(intro).backgroundColor }, { backgroundColor: 'transparent' }], { duration: 500, delay: 450, fill: 'forwards' });
     await Promise.race([Promise.all(flies.map((a) => a.finished.catch(() => {}))), wait(1300)]);
     if (done) return;
     finish();
