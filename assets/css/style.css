@@ -805,8 +805,9 @@ body.viewer-open { overflow: hidden; }
 }
 .hero-corners i:nth-child(1) { top: 8px; left: 8px; border-top-width: 1px; border-left-width: 1px; }
 .hero-corners i:nth-child(2) { top: 8px; right: 8px; border-top-width: 1px; border-right-width: 1px; }
-.hero-corners i:nth-child(3) { bottom: 8px; left: 8px; border-bottom-width: 1px; border-left-width: 1px; }
-.hero-corners i:nth-child(4) { bottom: 8px; right: 8px; border-bottom-width: 1px; border-right-width: 1px; }
+.hero-corners i:nth-child(n+3) { bottom: -16px; border-bottom-width: 1px; }
+.hero-corners i:nth-child(3) { left: 8px; border-left-width: 1px; }
+.hero-corners i:nth-child(4) { right: 8px; border-right-width: 1px; }
 
 .hero-composition {
   display: grid;
@@ -926,6 +927,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
   .hero-name { --hero-size: min(18vw, 113px); }
   .hero-portrait { width: min(84%, 360px); }
   .hero-corners i { width: 18px; height: 18px; }
+  .hero-corners i:nth-child(n+3) { bottom: -8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-corners i { transition: none; }
