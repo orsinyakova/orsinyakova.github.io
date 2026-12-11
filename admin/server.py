@@ -12,6 +12,7 @@ import hashlib
 import http.server
 import json
 import os
+from pathlib import Path
 import re
 import shutil
 import subprocess
@@ -25,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'content', 'data.json')
 WORKS_JS = os.path.join(ROOT, 'assets', 'js', 'works.js')
 PORT = int(os.environ.get('PORT', 8800))
-SERVER_VERSION = 5
+SERVER_VERSION = 6
 COVER_DIR = 'assets/works/covers'
 COVER_PATH = re.compile(r'assets/works/covers/[0-9a-f]{64}\.webp')
 LOCK = threading.Lock()
@@ -190,12 +191,31 @@ def save(data, expected_revision, covers):
         write_file(DATA, json.dumps(data, ensure_ascii=False, indent=2))
         write_file(WORKS_JS, compiled)
 
+def refresh_works_urls(git):
+    fingerprint = hashlib.sha256(Path(WORKS_JS).read_bytes()).hexdigest()[:16]
+    source = re.compile(r'src="assets/js/works\.js(?:\?[^"]*)?"')
+    target = f'src="assets/js/works.js?v={fingerprint}"'
+    updates = {}
+    for page in ('index.html', 'gallery.html', 'cases.html', 'case.html'):
+        current = Path(ROOT, page).read_text(encoding='utf-8')
+        committed = run(git + ['show', f'HEAD:{page}'])
+        updated, count = source.subn(target, current)
+        if count != 1 or updated != source.sub(target, committed):
+            raise ValueError(f'В файле {page} есть отдельные правки. Сначала опубликуйте их.')
+        if updated != committed:
+            updates[page] = (current, updated)
+    for page, (current, updated) in updates.items():
+        if current != updated:
+            write_file(os.path.join(ROOT, page), updated)
+    return list(updates)
+
 def publish():
     if not os.path.isdir(os.path.join(ROOT, '.git')):
         return {'ok': False, 'message': 'Для публикации нужна папка сайта, подключённая к GitHub.'}
     files = ['content/data.json', 'assets/js/works.js']
     git = ['git', '-C', ROOT]
     with LOCK:
+        files.extend(refresh_works_urls(git))
         covers = sorted({item['src'] for p in load()['projects'] for item in p.get('media', [])
                          if COVER_PATH.fullmatch(item['src'])})
         if covers:
