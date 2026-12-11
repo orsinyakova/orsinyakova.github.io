@@ -137,13 +137,15 @@ button { font: inherit; color: inherit; }
 .nav-unavailable { color: var(--color-text-muted); }
 
 .contacts { grid-column: 3; justify-self: end; position: relative; }
-.contacts-button {
-  padding: 10px 8px 10px 14px;
+.project-cta {
+  min-height: 44px;
+  padding-inline: 16px;
+  gap: 4px;
   background: var(--color-accent);
   color: #fff;
 }
 @media (hover: hover) and (pointer: fine) {
-  .contacts-button:hover, .contacts-button:focus-visible { background: var(--color-accent-hover); }
+  .project-cta:hover, .project-cta:focus-visible { background: var(--color-accent-hover); }
 }
 .pill-chevron { flex-shrink: 0; transition: transform .2s var(--hover-ease); }
 .contacts-button[aria-expanded="true"] .pill-chevron { transform: rotate(180deg); }
@@ -151,7 +153,7 @@ button { font: inherit; color: inherit; }
 /* Выпадающее окно контактов */
 .dropdown {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   right: 0;
   width: 254px;
   padding: 20px;
@@ -228,7 +230,7 @@ button { font: inherit; color: inherit; }
 .menu-button:active { background: var(--color-surface-hover); }
 .menu-button.is-floating {
   position: fixed;
-  top: max(15px, env(safe-area-inset-top, 0px));
+  top: max(16px, env(safe-area-inset-top, 0px));
   right: var(--page-padding);
   box-shadow: 0 2px 10px rgba(0,0,0,.16), 0 8px 24px rgba(0,0,0,.1);
 }
@@ -254,8 +256,8 @@ button { font: inherit; color: inherit; }
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  min-height: calc(44px + max(15px, env(safe-area-inset-top, 0px)));
-  padding: max(15px, env(safe-area-inset-top, 0px)) var(--page-padding) 0;
+  min-height: calc(44px + max(16px, env(safe-area-inset-top, 0px)));
+  padding: max(16px, env(safe-area-inset-top, 0px)) var(--page-padding) 0;
 }
 body.menu-open .mobile-bar .header-logo,
 body.menu-open .header-video { visibility: hidden; }
@@ -282,10 +284,10 @@ body.menu-open .header-video { visibility: hidden; }
 body.menu-open { overflow: hidden; }
 
 @media (max-width: 768px) {
-  :root { --page-padding: 15px; }
+  :root { --page-padding: 16px; }
   .desktop-only { display: none !important; }
   .mobile-only { display: flex; }
-  .site-header { padding-top: max(15px, env(safe-area-inset-top, 0px)); }
+  .site-header { padding-top: max(16px, env(safe-area-inset-top, 0px)); }
   .site-header .mobile-bar { min-height: 44px; }
   .animated-underline::after { transition: none; }
   .header-video { padding-top: 10px; }
@@ -821,9 +823,11 @@ body.viewer-open { overflow: hidden; }
   gap: 32px clamp(24px, 4vw, 64px);
   padding: clamp(24px, 4svh, 48px) var(--page-padding) 16px;
 }
-.hero-description {
+.hero-copy {
   grid-area: description;
   align-self: end;
+}
+.hero-description {
   font-size: clamp(20px, 2.25vw, 32px);
   line-height: 1.1;
   letter-spacing: -.025em;
@@ -921,6 +925,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
 
 @media (max-width: 768px) {
   .hero { padding-top: 68px; }
+  .has-hero .site-header { padding-bottom: 16px; }
   .hero-composition {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "name" "description" "portrait";
@@ -929,6 +934,8 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
     padding-top: 24px;
   }
   .hero-name { --hero-size: min(18vw, 113px); }
+  .hero-copy { display: grid; justify-items: start; gap: 24px; }
+  .hero-contact { font-size: 16px; line-height: 20px; }
   .hero-portrait { width: min(84%, 360px); }
   .hero-corners i { width: 18px; height: 18px; }
   .hero-corners i:nth-child(n+3) { bottom: -8px; }
