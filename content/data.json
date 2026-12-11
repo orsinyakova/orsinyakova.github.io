@@ -203,8 +203,8 @@
         {
           "id": "card-preview",
           "type": "image",
-          "src": "assets/works/kontur-portfolio-cover.webp",
-          "thumb": "assets/works/kontur-portfolio-cover.webp",
+          "src": "assets/works/covers/5d234e935f67ac1a5b7deeeae132967d0035b7ed162c48ae64fe39336fa8d405.webp",
+          "thumb": "assets/works/covers/5d234e935f67ac1a5b7deeeae132967d0035b7ed162c48ae64fe39336fa8d405.webp",
           "w": 1200,
           "h": 1200,
           "gallery": false,
