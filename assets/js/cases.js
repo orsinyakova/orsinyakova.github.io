@@ -40,6 +40,7 @@
       const cardPreview = project.media['card-preview'];
       const cover = cardPreview || (caseCover?.type === 'image' ? caseCover : featured || caseCover || Object.values(project.media)[0]);
       const link = project.case ? `case.html?p=${encodeURIComponent(id)}` : project.site;
+      const siteActionClass = !project.case && project.site ? ' latest-card-heading--site' : '';
       const action = project.case ? 'Смотреть кейс' : 'Смотреть сайт';
       const services = (project.services || []).join(', ');
 
@@ -47,7 +48,7 @@
         <div class="latest-cover">
           ${cover ? `<img src="${esc(cover.thumb || cover.src)}" alt="" loading="lazy" decoding="async">` : ''}
         </div>
-        <div class="latest-card-heading">
+        <div class="latest-card-heading${siteActionClass}">
           <h2 class="latest-name" id="latest-name-${esc(id)}">${esc(project.title)}</h2>
           ${link ? `<span class="latest-action" id="latest-action-${esc(id)}">${action}</span>` : ''}
         </div>`;
