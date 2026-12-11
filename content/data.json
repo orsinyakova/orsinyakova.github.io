@@ -298,6 +298,16 @@
           "h": 947,
           "gallery": true,
           "hero": true
+        },
+        {
+          "id": "card-preview",
+          "gallery": false,
+          "hero": false,
+          "type": "image",
+          "src": "assets/works/covers/548581ad71a2c3785046ec6d533de258a2ddd4e58718ff194d833669e7f7a623.webp",
+          "thumb": "assets/works/covers/548581ad71a2c3785046ec6d533de258a2ddd4e58718ff194d833669e7f7a623.webp",
+          "w": 1200,
+          "h": 1200
         }
       ],
       "case": {
