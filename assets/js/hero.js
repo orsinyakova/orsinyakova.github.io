@@ -1,6 +1,13 @@
 (() => {
   const hero = document.querySelector('[data-hero]');
   if (!hero) return;
+  if (typeof window.PORTFOLIO_INTRO === 'string') {
+    const description = hero.querySelector('.hero-description');
+    const lines = window.PORTFOLIO_INTRO.trim().split('\n');
+    description.hidden = !lines[0];
+    description.replaceChildren(...lines.flatMap((line, index) =>
+      index ? [document.createElement('br'), line] : [line]));
+  }
   const nameEl = hero.querySelector('[data-hero-name]');
   const intro = document.querySelector('[data-intro]');
   const root = document.documentElement;
