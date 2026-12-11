@@ -10,6 +10,8 @@ const publish = $('publish');
 const status = $('status');
 
 let data, revision, selected, dragged, dropRow;
+const covers = new Map();
+const newProjects = new Set();
 let dirty = false;
 let busy = false;
 
@@ -70,12 +72,10 @@ function renderList() {
     });
     const open = button('', 'project');
     open.setAttribute('aria-pressed', String(project === selected));
-    const media = project.media || [];
-    const cover = media.find((item) => item.id === 'card-preview')
-      || media.find((item) => item.id === project.case?.cover) || media[0];
-    if (cover) {
+    const source = coverSource(project);
+    if (source) {
       const thumbnail = element('img');
-      thumbnail.src = '/' + (cover.thumb || cover.src);
+      thumbnail.src = source;
       thumbnail.alt = '';
       open.append(thumbnail);
     }
@@ -152,6 +152,96 @@ function field(parent, label, value, onChange, rows = 0) {
   return input;
 }
 
+function coverSource(project) {
+  if (covers.has(project.id)) return covers.get(project.id).url;
+  const media = project.media || [];
+  const cover = media.find((item) => item.id === 'card-preview')
+    || media.find((item) => item.id === project.case?.cover) || media[0];
+  return cover ? '/' + (cover.thumb || cover.src) : '';
+}
+
+function renderCover(project) {
+  const wrapper = element('label', 'Обложка карточки');
+  const preview = element('img', '', 'cover-preview');
+  preview.alt = '';
+  const source = coverSource(project);
+  if (source) {
+    preview.src = source;
+    wrapper.append(preview);
+  }
+  const input = element('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.addEventListener('change', async () => {
+    const file = input.files[0];
+    if (!file) return;
+    busy = true;
+    controls();
+    try {
+      const image = await createImageBitmap(file);
+      const canvas = document.createElement('canvas');
+      const scale = Math.min(1, 1200 / Math.max(image.width, image.height));
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+      image.close();
+      const url = canvas.toDataURL('image/webp', 0.88);
+      if (!url.startsWith('data:image/webp;base64,')) throw new Error();
+      covers.set(project.id, { url, w: canvas.width, h: canvas.height });
+      preview.src = url;
+      wrapper.insertBefore(preview, input);
+      renderList();
+      changed();
+      message('Обложка готова. Есть несохранённые изменения.');
+    } catch {
+      message('Не удалось открыть изображение. Попробуйте JPG, PNG или WebP.', true);
+    } finally {
+      input.value = '';
+      busy = false;
+      controls();
+    }
+  });
+  wrapper.append(input);
+  fields.append(wrapper);
+}
+
+function renderCategories(project) {
+  const group = element('fieldset');
+  group.append(element('legend', 'Категории'));
+  const options = element('div', '', 'categories');
+  for (const { key, label } of data.categories) {
+    const wrapper = element('label', label, 'check');
+    const input = element('input');
+    input.type = 'checkbox';
+    input.checked = (project.cats || []).includes(key);
+    input.addEventListener('change', () => {
+      project.cats = [...options.querySelectorAll('input:checked')].map((item) => item.value);
+      changed();
+    });
+    input.value = key;
+    wrapper.prepend(input);
+    options.append(wrapper);
+  }
+  group.append(options);
+  fields.append(group);
+}
+
+$('new-project').addEventListener('click', () => {
+  selected = {
+    id: 'project-' + crypto.randomUUID(),
+    title: '',
+    cats: [data.categories[0]?.key].filter(Boolean),
+    visible: true,
+    media: [],
+  };
+  newProjects.add(selected.id);
+  data.projects.push(selected);
+  renderList();
+  renderFields();
+  changed();
+  fields.querySelector('input').focus();
+});
+
 function renderFields() {
   fields.replaceChildren();
   $('project-editor').hidden = !selected;
@@ -163,6 +253,7 @@ function renderFields() {
     const index = data.projects.indexOf(project);
     list.children[index].querySelector('.project span').textContent = value || 'Без названия';
   }).required = true;
+  renderCover(project);
   field(fields, 'Год', project.year, (value) => { project.year = value; });
   field(fields, 'Работы по проекту · по одной на строку', (project.services || []).join('\n'), (value) => {
     project.services = value.split('\n').map((line) => line.trim()).filter(Boolean);
@@ -174,6 +265,7 @@ function renderFields() {
     site.pattern = 'https?://.+';
     site.title = 'Ссылка должна начинаться с https:// или http://';
   }
+  renderCategories(project);
   const visible = element('input');
   visible.type = 'checkbox';
   visible.checked = project.visible !== false;
@@ -184,6 +276,21 @@ function renderFields() {
   const visibility = element('label', 'Показывать на сайте', 'check');
   visibility.prepend(visible);
   fields.append(visibility);
+
+  if (newProjects.has(project.id)) {
+    const cancel = button('Отменить добавление');
+    cancel.addEventListener('click', () => {
+      const index = data.projects.indexOf(project);
+      data.projects.splice(index, 1);
+      newProjects.delete(project.id);
+      covers.delete(project.id);
+      selected = data.projects[index] || data.projects[index - 1];
+      renderList();
+      renderFields();
+      $('new-project').focus();
+    });
+    fields.append(cancel);
+  }
 
   if (project.case?.enabled) {
     const details = element('details');
@@ -210,17 +317,40 @@ async function request(path, options) {
 }
 
 async function submit(publishing) {
-  if (busy || (dirty && !form.reportValidity())) return;
+  if (busy) return;
+  if (dirty) {
+    const incomplete = data.projects.find((project) => !project.title.trim() ||
+      (project.visible !== false && (!project.cats?.length ||
+        (project.id.startsWith('project-') && !coverSource(project)))));
+    if (incomplete) {
+      selected = incomplete;
+      renderList();
+      renderFields();
+      message('Заполните название, категорию и обложку видимого проекта.', true);
+      fields.querySelector('input').focus();
+      return;
+    }
+    if (!form.reportValidity()) return;
+  }
   busy = true;
   controls();
   message(publishing ? 'Публикую…' : 'Сохраняю…');
   try {
     if (dirty) {
-      await request('/api/data', {
+      const result = await request('/api/data', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', 'If-Match': revision },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ data, covers: Object.fromEntries(covers) }),
       });
+      if (covers.size) {
+        const selectedId = selected?.id;
+        data = result.data;
+        selected = data.projects.find((project) => project.id === selectedId);
+        covers.clear();
+      }
+      newProjects.clear();
+      renderList();
+      renderFields();
       dirty = false;
     }
     if (publishing) await request('/api/publish', { method: 'POST' });

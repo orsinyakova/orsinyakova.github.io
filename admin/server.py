@@ -7,6 +7,7 @@
 Хранит всё в content/data.json и после каждого сохранения пересобирает
 assets/js/works.js, из которого читает сайт. Без сторонних библиотек.
 """
+import base64
 import hashlib
 import http.server
 import json
@@ -24,7 +25,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'content', 'data.json')
 WORKS_JS = os.path.join(ROOT, 'assets', 'js', 'works.js')
 PORT = int(os.environ.get('PORT', 8800))
-SERVER_VERSION = 4
+SERVER_VERSION = 5
+COVER_DIR = 'assets/works/covers'
+COVER_PATH = re.compile(r'assets/works/covers/[0-9a-f]{64}\.webp')
 LOCK = threading.Lock()
 
 # ---------------------------------------------------------------- типографика
@@ -137,12 +140,39 @@ def compile_works(data):
 
 def write_file(path, content):
     tmp = path + '.tmp'
-    with open(tmp, 'w', encoding='utf-8') as f:
-        f.write(content)
+    with open(tmp, 'wb') as f:
+        f.write(content.encode('utf-8') if isinstance(content, str) else content)
     os.replace(tmp, path)
 
-def save(data, expected_revision):
+def prepare_covers(data, covers):
+    projects = {p['id']: p for p in data['projects']}
+    files = {}
+    prefix = 'data:image/webp;base64,'
+    for pid, cover in covers.items():
+        w, h = cover['w'], cover['h']
+        if pid not in projects or not all(type(n) is int and 1 <= n <= 1200 for n in (w, h)):
+            raise ValueError('Неверные данные обложки')
+        url = cover['url']
+        if not url.startswith(prefix) or len(url) > 3 * 1024 * 1024:
+            raise ValueError('Неверный формат или размер обложки')
+        raw = base64.b64decode(url[len(prefix):], validate=True)
+        if raw[:4] != b'RIFF' or raw[8:12] != b'WEBP':
+            raise ValueError('Неверный формат обложки')
+        path = f'{COVER_DIR}/{hashlib.sha256(raw).hexdigest()}.webp'
+        files[path] = raw
+        project = projects[pid]
+        media = project.get('media', [])
+        card = next((item for item in media if item['id'] == 'card-preview'), None)
+        if card is None:
+            card = {'id': 'card-preview', 'gallery': False, 'hero': False}
+            media.append(card)
+        card.update(type='image', src=path, thumb=path, w=w, h=h)
+        project['media'] = media
+    return files
+
+def save(data, expected_revision, covers):
     validate(data)
+    files = prepare_covers(data, covers)
     compiled = compile_works(data)
     with LOCK:
         if expected_revision != revision(load()):
@@ -152,6 +182,11 @@ def save(data, expected_revision):
         shutil.copy(DATA, os.path.join(backups, time.strftime('data-%Y%m%d-%H%M%S.json')))
         for old in sorted(os.listdir(backups))[:-30]:
             os.remove(os.path.join(backups, old))
+        for path, raw in files.items():
+            dest = os.path.join(ROOT, path)
+            if not os.path.exists(dest):
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                write_file(dest, raw)
         write_file(DATA, json.dumps(data, ensure_ascii=False, indent=2))
         write_file(WORKS_JS, compiled)
 
@@ -161,6 +196,11 @@ def publish():
     files = ['content/data.json', 'assets/js/works.js']
     git = ['git', '-C', ROOT]
     with LOCK:
+        covers = sorted({item['src'] for p in load()['projects'] for item in p.get('media', [])
+                         if COVER_PATH.fullmatch(item['src'])})
+        if covers:
+            run(git + ['add', '--', *covers])
+        files.extend(covers)
         if run(git + ['status', '--porcelain', '--', *files]).strip():
             run(git + ['commit', '--only', '-m', 'Обновление портфолио через админку', '--', *files])
         run(git + ['push'])
@@ -217,9 +257,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if urllib.parse.urlparse(self.path).path != '/api/data': return self.send_error(404)
         try:
             n = self.read_body(20 * 1024 * 1024)
-            data = json.loads(self.rfile.read(n).decode('utf-8'))
-            save(data, self.headers.get('If-Match'))
-            self.send_json({'ok': True}, etag=revision(data))
+            body = json.loads(self.rfile.read(n).decode('utf-8'))
+            data, covers = body.get('data', body), body.get('covers', {})
+            save(data, self.headers.get('If-Match'), covers)
+            self.send_json({'ok': True, 'data': data}, etag=revision(data))
         except Exception as e:
             self.send_json({'ok': False, 'message': str(e)}, 400)
 
