@@ -157,7 +157,7 @@
           <button type="button" class="desc-toggle" aria-expanded="false" hidden>Читать дальше<span class="desc-chevron" aria-hidden="true"></span></button>
         </div>
         ${(p.case || p.site) ? '<div class="panel-buttons">' : ''}
-        ${p.case ? `<a class="panel-button" href="case.html?p=${encodeURIComponent(w.p)}">Полный кейс
+        ${p.case ? `<a class="panel-button" target="_blank" rel="noopener" href="case.html?p=${encodeURIComponent(w.p)}">Полный кейс
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : ''}
         ${p.site ? `<a class="panel-button${p.case ? ' panel-button--ghost' : ''}" href="${esc(p.site)}" target="_blank" rel="noreferrer">Смотреть сайт
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10l6-6M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : ''}

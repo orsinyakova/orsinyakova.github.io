@@ -53,7 +53,7 @@
           ${link ? `<span class="latest-action" id="latest-action-${esc(id)}">${action}</span>` : ''}
         </div>`;
       return `<article class="latest-card">
-        ${link ? `<a class="latest-link" href="${esc(link)}" aria-labelledby="latest-name-${esc(id)} latest-action-${esc(id)}">${card}</a>` : card}
+        ${link ? `<a class="latest-link" target="_blank" rel="noopener" href="${esc(link)}" aria-labelledby="latest-name-${esc(id)} latest-action-${esc(id)}">${card}</a>` : card}
         ${project.year ? `<p class="latest-detail">Год разработки: ${esc(project.year)}</p>` : ''}
         ${services ? `<p class="latest-detail">${esc(services)}</p>` : ''}
       </article>`;
@@ -120,13 +120,13 @@
       const ids = [c.cover, ...c.blocks.flatMap((b) => b.items || [])].filter((x, i, a) => x && a.indexOf(x) === i).slice(0, 5);
       const slides = ids.map((mid) => p.media[mid]).filter(Boolean);
       return `<article class="case-card">
-        <a class="case-cover-link" href="case.html?p=${encodeURIComponent(id)}" aria-label="${esc(p.title)}">
+        <a class="case-cover-link" target="_blank" rel="noopener" href="case.html?p=${encodeURIComponent(id)}" aria-label="${esc(p.title)}">
           <div class="case-slides" data-slides="${slides.length}">
             ${slides.map((m, i) => `<div class="case-slide${i === 0 ? ' is-active' : ''}"><img src="${esc(m.type === 'video' ? m.thumb : (m.thumb || m.src))}" alt="" loading="lazy" decoding="async"></div>`).join('')}
             ${slides.length > 1 ? `<div class="case-ind" aria-hidden="true">${slides.map((_, i) => `<span class="${i === 0 ? 'is-active' : ''}"></span>`).join('')}</div>` : ''}
           </div>
         </a>
-        <a class="case-meta" href="case.html?p=${encodeURIComponent(id)}">${brand(p)}
+        <a class="case-meta" target="_blank" rel="noopener" href="case.html?p=${encodeURIComponent(id)}">${brand(p)}
           <span class="case-meta-text"><span class="case-meta-title">${esc(p.title)}</span><span class="case-meta-client">${esc(p.client)}</span></span></a>
       </article>`;
     }).join('') || grid.innerHTML;
@@ -201,8 +201,8 @@
         <div class="layout-grid-3 case-next-inner">
           <p class="caption">Следующий кейс</p>
           <div class="case-next-content">
-            <a class="case-next-title interactive-opacity" href="case.html?p=${encodeURIComponent(nextId)}">${esc(next.title)}</a>
-            <a class="animated-underline" href="case.html?p=${encodeURIComponent(nextId)}">Смотреть кейс</a>
+            <a class="case-next-title interactive-opacity" target="_blank" rel="noopener" href="case.html?p=${encodeURIComponent(nextId)}">${esc(next.title)}</a>
+            <a class="animated-underline" target="_blank" rel="noopener" href="case.html?p=${encodeURIComponent(nextId)}">Смотреть кейс</a>
           </div>
         </div>
       </nav>` : ''}`;
