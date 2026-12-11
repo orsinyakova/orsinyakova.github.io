@@ -32,9 +32,7 @@
         "web"
       ],
       "services": [
-        "Структура",
         "Дизайн в Figma",
-        "Адаптивы",
         "Вёрстка кодом"
       ],
       "text": "Лендинг для компании, которая строит дома из газобетона под ключ. Главное целевое действие — запись на просмотр готовых объектов. Сдержанный стиль передаёт надёжность и прозрачность; материалы дополнены ИИ-рендерами.",
@@ -65,8 +63,8 @@
         {
           "id": "card-preview",
           "type": "image",
-          "src": "assets/works/kontur-card-preview.webp",
-          "thumb": "assets/works/kontur-card-preview.webp",
+          "src": "assets/works/kontur-portfolio-cover.webp",
+          "thumb": "assets/works/kontur-portfolio-cover.webp",
           "w": 1200,
           "h": 1200,
           "gallery": false,
@@ -188,7 +186,8 @@
         "web"
       ],
       "services": [
-        "Дизайн сайта"
+        "Фирменный стиль",
+        "Вёрстка кодом"
       ],
       "text": "Сайт салона груминга собак и кошек.",
       "site": "https://pesdukegroom.ru/",
@@ -214,6 +213,16 @@
           "h": 1142,
           "gallery": true,
           "hero": true
+        },
+        {
+          "id": "card-preview",
+          "type": "image",
+          "src": "assets/works/pesduke-portfolio-cover.webp",
+          "thumb": "assets/works/pesduke-portfolio-cover.webp",
+          "w": 1200,
+          "h": 1200,
+          "gallery": false,
+          "hero": false
         }
       ],
       "case": {
@@ -265,6 +274,38 @@
         "enabled": false,
         "cover": "cover",
         "lead": "Сайт авторского тура «Кавказ. Неделя — от нарзана до звёзд».",
+        "blocks": []
+      }
+    },
+    {
+      "id": "passage",
+      "title": "Сайт конного клуба Passage",
+      "client": "Конный клуб Passage",
+      "year": "",
+      "cats": [
+        "web"
+      ],
+      "services": [],
+      "text": "",
+      "site": "",
+      "visible": false,
+      "brandColor": "#2a2a2a",
+      "media": [
+        {
+          "id": "card-preview",
+          "type": "image",
+          "src": "assets/works/passage-portfolio-cover.webp",
+          "thumb": "assets/works/passage-portfolio-cover.webp",
+          "w": 1200,
+          "h": 1200,
+          "gallery": false,
+          "hero": false
+        }
+      ],
+      "case": {
+        "enabled": false,
+        "cover": "card-preview",
+        "lead": "",
         "blocks": []
       }
     },
