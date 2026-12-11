@@ -24,6 +24,60 @@
   ],
   "projects": [
     {
+      "id": "pesduke",
+      "title": "PёsDuke",
+      "client": "Груминг-салон PёsDuke",
+      "year": "",
+      "cats": [
+        "web"
+      ],
+      "services": [
+        "Фирменный стиль, вёрстка кодом"
+      ],
+      "text": "Сайт салона груминга собак и кошек.",
+      "site": "https://pesdukegroom.ru/",
+      "visible": true,
+      "brandColor": "#e6d2b5",
+      "media": [
+        {
+          "id": "cover",
+          "type": "image",
+          "src": "assets/works/pesduke-cover.webp",
+          "thumb": "assets/works/pesduke-cover-sm.webp",
+          "w": 1800,
+          "h": 1200,
+          "gallery": true,
+          "hero": false
+        },
+        {
+          "id": "elegantnyi-sai-t-gruming-salona-s-korgi--l61z",
+          "type": "image",
+          "src": "assets/works/pesduke-elegantnyi-sai-t-gruming-salona-s-korgi--l61z.webp",
+          "thumb": "assets/works/pesduke-elegantnyi-sai-t-gruming-salona-s-korgi--l61z-sm.webp",
+          "w": 1377,
+          "h": 1142,
+          "gallery": true,
+          "hero": true
+        },
+        {
+          "id": "card-preview",
+          "type": "image",
+          "src": "assets/works/covers/63be81500b8e8d64c281f81676c8822d5f139769b0f72a6390e3dfd5ffc92c0b.webp",
+          "thumb": "assets/works/covers/63be81500b8e8d64c281f81676c8822d5f139769b0f72a6390e3dfd5ffc92c0b.webp",
+          "w": 1200,
+          "h": 1200,
+          "gallery": false,
+          "hero": false
+        }
+      ],
+      "case": {
+        "enabled": false,
+        "cover": "cover",
+        "lead": "Сайт салона груминга собак и кошек.",
+        "blocks": []
+      }
+    },
+    {
       "id": "passage",
       "title": "Passage",
       "client": "Конный клуб Passage",
@@ -107,60 +161,6 @@
         "enabled": false,
         "cover": "cover",
         "lead": "Сайт авторского тура «Кавказ. Неделя — от нарзана до звёзд».",
-        "blocks": []
-      }
-    },
-    {
-      "id": "pesduke",
-      "title": "PёsDuke",
-      "client": "Груминг-салон PёsDuke",
-      "year": "",
-      "cats": [
-        "web"
-      ],
-      "services": [
-        "Фирменный стиль, вёрстка кодом"
-      ],
-      "text": "Сайт салона груминга собак и кошек.",
-      "site": "https://pesdukegroom.ru/",
-      "visible": true,
-      "brandColor": "#e6d2b5",
-      "media": [
-        {
-          "id": "cover",
-          "type": "image",
-          "src": "assets/works/pesduke-cover.webp",
-          "thumb": "assets/works/pesduke-cover-sm.webp",
-          "w": 1800,
-          "h": 1200,
-          "gallery": true,
-          "hero": false
-        },
-        {
-          "id": "elegantnyi-sai-t-gruming-salona-s-korgi--l61z",
-          "type": "image",
-          "src": "assets/works/pesduke-elegantnyi-sai-t-gruming-salona-s-korgi--l61z.webp",
-          "thumb": "assets/works/pesduke-elegantnyi-sai-t-gruming-salona-s-korgi--l61z-sm.webp",
-          "w": 1377,
-          "h": 1142,
-          "gallery": true,
-          "hero": true
-        },
-        {
-          "id": "card-preview",
-          "type": "image",
-          "src": "assets/works/pesduke-portfolio-cover.webp",
-          "thumb": "assets/works/pesduke-portfolio-cover.webp",
-          "w": 1200,
-          "h": 1200,
-          "gallery": false,
-          "hero": false
-        }
-      ],
-      "case": {
-        "enabled": false,
-        "cover": "cover",
-        "lead": "Сайт салона груминга собак и кошек.",
         "blocks": []
       }
     },
