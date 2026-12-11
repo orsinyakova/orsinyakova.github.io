@@ -25,7 +25,7 @@
   "projects": [
     {
       "id": "passage",
-      "title": "Сайт конного клуба Passage",
+      "title": "Passage конный клуб",
       "client": "Конный клуб Passage",
       "year": "",
       "cats": [
@@ -57,7 +57,7 @@
     },
     {
       "id": "pesduke",
-      "title": "Сайт груминг-салона PёsDuke",
+      "title": "Груминг-салон PёsDuke",
       "client": "Груминг-салон PёsDuke",
       "year": "",
       "cats": [
@@ -112,7 +112,7 @@
     },
     {
       "id": "kontur",
-      "title": "Лендинг для компании «Контур»",
+      "title": "«Контур»",
       "client": "Строительная компания «Контур»",
       "year": "",
       "cats": [
