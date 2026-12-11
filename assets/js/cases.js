@@ -23,7 +23,10 @@
     const categoryLabel = document.querySelector('[data-latest-category-label]');
     const categoryOptions = document.querySelector('[data-latest-category-options]');
     const status = document.querySelector('[data-latest-status]');
-    const projects = projectOrder.filter((id) => P[id]?.case || P[id]?.site);
+    const projects = projectOrder.filter((id) => {
+      const project = P[id];
+      return project?.case || project?.site || project?.media?.['card-preview'];
+    });
     const categories = (window.CATEGORIES || []).filter(({ key }) =>
       projects.some((id) => P[id].cats.includes(key))
     );
@@ -40,16 +43,16 @@
       const action = project.case ? 'Смотреть кейс' : 'Смотреть сайт';
       const services = (project.services || []).join(', ');
 
+      const card = `
+        <div class="latest-cover">
+          ${cover ? `<img src="${esc(cover.thumb || cover.src)}" alt="" loading="lazy" decoding="async">` : ''}
+        </div>
+        <div class="latest-card-heading">
+          <h2 class="latest-name" id="latest-name-${esc(id)}">${esc(project.title)}</h2>
+          ${link ? `<span class="latest-action" id="latest-action-${esc(id)}">${action}</span>` : ''}
+        </div>`;
       return `<article class="latest-card">
-        <a class="latest-link" href="${esc(link)}" aria-labelledby="latest-name-${esc(id)} latest-action-${esc(id)}">
-          <div class="latest-cover">
-            ${cover ? `<img src="${esc(cover.thumb || cover.src)}" alt="" loading="lazy" decoding="async">` : ''}
-          </div>
-          <div class="latest-card-heading">
-            <h2 class="latest-name" id="latest-name-${esc(id)}">${esc(project.title)}</h2>
-            <span class="latest-action" id="latest-action-${esc(id)}">${action}</span>
-          </div>
-        </a>
+        ${link ? `<a class="latest-link" href="${esc(link)}" aria-labelledby="latest-name-${esc(id)} latest-action-${esc(id)}">${card}</a>` : card}
         ${project.year ? `<p class="latest-detail">Год разработки: ${esc(project.year)}</p>` : ''}
         ${services ? `<p class="latest-detail">${esc(services)}</p>` : ''}
       </article>`;
