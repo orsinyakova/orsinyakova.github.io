@@ -110,61 +110,6 @@
       }
     },
     {
-      "id": "kavkaz",
-      "title": "Неделя Кавказа",
-      "client": "Авторский тур «Кавказ. Неделя»",
-      "year": "",
-      "cats": [
-        "web"
-      ],
-      "services": [
-        "Дизайн сайта",
-        "Вёрстка"
-      ],
-      "text": "Сайт авторского тура «Кавказ. Неделя — от нарзана до звёзд».",
-      "site": "https://orsinyakova.github.io/kavkaz-nedelya/",
-      "visible": true,
-      "brandColor": "#2d4a3e",
-      "media": [
-        {
-          "id": "cover",
-          "type": "image",
-          "src": "assets/works/kavkaz-cover.webp",
-          "thumb": "assets/works/kavkaz-cover-sm.webp",
-          "w": 1800,
-          "h": 1200,
-          "gallery": true,
-          "hero": false
-        },
-        {
-          "id": "kavkaz-ot-narzana-do-zve-zd-w3sf",
-          "type": "image",
-          "src": "assets/works/kavkaz-kavkaz-ot-narzana-do-zve-zd-w3sf.webp",
-          "thumb": "assets/works/kavkaz-kavkaz-ot-narzana-do-zve-zd-w3sf-sm.webp",
-          "w": 1660,
-          "h": 947,
-          "gallery": true,
-          "hero": true
-        },
-        {
-          "id": "card-preview",
-          "gallery": false,
-          "hero": false,
-          "type": "image",
-          "src": "assets/works/covers/548581ad71a2c3785046ec6d533de258a2ddd4e58718ff194d833669e7f7a623.webp",
-          "thumb": "assets/works/covers/548581ad71a2c3785046ec6d533de258a2ddd4e58718ff194d833669e7f7a623.webp",
-          "w": 1200,
-          "h": 1200
-        }
-      ],
-      "case": {
-        "enabled": false,
-        "cover": "cover",
-        "lead": "Сайт авторского тура «Кавказ. Неделя — от нарзана до звёзд».",
-        "blocks": []
-      }
-    },
-    {
       "id": "kontur",
       "title": "Контур",
       "client": "Строительная компания «Контур»",
@@ -229,6 +174,61 @@
             ]
           }
         ]
+      }
+    },
+    {
+      "id": "kavkaz",
+      "title": "Неделя Кавказа",
+      "client": "Авторский тур «Кавказ. Неделя»",
+      "year": "",
+      "cats": [
+        "web"
+      ],
+      "services": [
+        "Дизайн сайта",
+        "Вёрстка"
+      ],
+      "text": "Сайт авторского тура «Кавказ. Неделя — от нарзана до звёзд».",
+      "site": "https://orsinyakova.github.io/kavkaz-nedelya/",
+      "visible": true,
+      "brandColor": "#2d4a3e",
+      "media": [
+        {
+          "id": "cover",
+          "type": "image",
+          "src": "assets/works/kavkaz-cover.webp",
+          "thumb": "assets/works/kavkaz-cover-sm.webp",
+          "w": 1800,
+          "h": 1200,
+          "gallery": true,
+          "hero": false
+        },
+        {
+          "id": "kavkaz-ot-narzana-do-zve-zd-w3sf",
+          "type": "image",
+          "src": "assets/works/kavkaz-kavkaz-ot-narzana-do-zve-zd-w3sf.webp",
+          "thumb": "assets/works/kavkaz-kavkaz-ot-narzana-do-zve-zd-w3sf-sm.webp",
+          "w": 1660,
+          "h": 947,
+          "gallery": true,
+          "hero": true
+        },
+        {
+          "id": "card-preview",
+          "gallery": false,
+          "hero": false,
+          "type": "image",
+          "src": "assets/works/covers/548581ad71a2c3785046ec6d533de258a2ddd4e58718ff194d833669e7f7a623.webp",
+          "thumb": "assets/works/covers/548581ad71a2c3785046ec6d533de258a2ddd4e58718ff194d833669e7f7a623.webp",
+          "w": 1200,
+          "h": 1200
+        }
+      ],
+      "case": {
+        "enabled": false,
+        "cover": "cover",
+        "lead": "Сайт авторского тура «Кавказ. Неделя — от нарзана до звёзд».",
+        "blocks": []
       }
     },
     {
