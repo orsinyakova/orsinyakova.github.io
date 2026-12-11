@@ -25,7 +25,7 @@
   "projects": [
     {
       "id": "passage",
-      "title": "Passage конный клуб",
+      "title": "Passage",
       "client": "Конный клуб Passage",
       "year": "",
       "cats": [
@@ -57,7 +57,7 @@
     },
     {
       "id": "pesduke",
-      "title": "Груминг-салон PёsDuke",
+      "title": "PёsDuke",
       "client": "Груминг-салон PёsDuke",
       "year": "",
       "cats": [
@@ -112,7 +112,7 @@
     },
     {
       "id": "kontur",
-      "title": "«Контур»",
+      "title": "Контур",
       "client": "Строительная компания «Контур»",
       "year": "",
       "cats": [
@@ -180,7 +180,7 @@
     },
     {
       "id": "equicenter",
-      "title": "Редизайн сайта конной школы Equicenter",
+      "title": "Equicenter",
       "client": "Конноспортивная школа Equicenter",
       "year": "",
       "cats": [
