@@ -115,7 +115,7 @@ button { font: inherit; color: inherit; }
 }
 
 /* ===== Шапка ===== */
-.site-header { position: relative; z-index: 290; padding-top: 15px; }
+.site-header { position: relative; z-index: 290; padding-top: 16px; }
 .header-inner {
   grid-template-columns: minmax(max-content, 1fr) minmax(0, 4fr) minmax(max-content, 1fr);
   column-gap: 16px;
@@ -134,7 +134,10 @@ button { font: inherit; color: inherit; }
   gap: 8px;
   text-align: center;
 }
-.nav-unavailable { color: var(--color-text-muted); }
+.header-nav > :not([aria-current]) { opacity: .72; }
+.header-nav > [aria-current] { font-weight: 600; }
+.header-nav > a:hover,
+.header-nav > a:focus-visible { opacity: 1; }
 
 .contacts { grid-column: 3; justify-self: end; position: relative; }
 .project-cta {
@@ -174,7 +177,7 @@ button { font: inherit; color: inherit; }
   transition: opacity .18s var(--hover-ease), transform .18s var(--hover-ease);
 }
 
-/* Содержимое меню (общее для дропдауна и мобильного) */
+/* Содержимое списка контактов */
 .menu-content { display: flex; flex-direction: column; gap: 50px; }
 .menu-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .menu-deco { display: block; width: 55px; height: auto; color: var(--color-text); }
@@ -209,88 +212,33 @@ button { font: inherit; color: inherit; }
   background: var(--color-surface);
 }
 
-/* ===== Мобильная шапка и меню ===== */
+/* ===== Мобильная навигация ===== */
 .mobile-only { display: none; }
-
-.mobile-bar {
-  justify-content: space-between;
-  align-items: center;
-  padding-inline: var(--page-padding);
-  min-height: 37px;
-}
-.menu-button {
-  position: relative;
-  z-index: 300;
-  gap: 6px;
-  padding: 10px 14px 10px 12px;
-  min-height: 44px;
-  background: var(--color-surface);
-  transition: box-shadow .2s ease, background-color var(--hover-duration) ease;
-}
-.menu-button:active { background: var(--color-surface-hover); }
-.menu-button.is-floating {
-  position: fixed;
-  top: max(16px, env(safe-area-inset-top, 0px));
-  right: var(--page-padding);
-  box-shadow: 0 2px 10px rgba(0,0,0,.16), 0 8px 24px rgba(0,0,0,.1);
-}
-.menu-icon { fill: currentColor; transition: transform .2s ease; }
-.menu-button[aria-expanded="true"] .menu-icon { transform: rotate(-45deg); }
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 280;
-  display: flex;
-  flex-direction: column;
-  background: rgba(var(--color-bg-rgb), .96);
-  -webkit-backdrop-filter: blur(48px);
-  backdrop-filter: blur(48px);
-  overscroll-behavior: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .2s ease, visibility 0s linear .2s;
-}
-.overlay.is-open { opacity: 1; visibility: visible; transition: opacity .2s ease; }
-.overlay-top {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  min-height: calc(44px + max(16px, env(safe-area-inset-top, 0px)));
-  padding: max(16px, env(safe-area-inset-top, 0px)) var(--page-padding) 0;
-}
-body.menu-open .mobile-bar .header-logo,
-body.menu-open .header-video { visibility: hidden; }
-.overlay-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-.overlay-panel {
-  gap: 48px;
-  width: min(350px, 100vw - 30px);
-  padding: 48px 0 calc(32px + env(safe-area-inset-bottom, 0px));
-  margin-left: var(--page-padding);
-}
-.overlay-panel .menu-intro { gap: 8px; }
-.overlay-panel .menu-heading { font-size: 34px; line-height: 37px; letter-spacing: -.68px; }
-.overlay-panel .menu-sections { gap: 30px; }
-.menu-links--big { gap: 8px; }
-.menu-links--big > :is(a, .nav-unavailable) {
-  max-width: 100%;
-  min-height: 44px;
-  font-size: 34px;
-  line-height: 40px;
-  letter-spacing: -.68px;
-  padding-bottom: 4px;
-}
-.menu-links--big .animated-underline::after { bottom: 0; }
-body.menu-open { overflow: hidden; }
 
 @media (max-width: 768px) {
   :root { --page-padding: 16px; }
   .desktop-only { display: none !important; }
   .mobile-only { display: flex; }
   .site-header { padding-top: max(16px, env(safe-area-inset-top, 0px)); }
-  .site-header .mobile-bar { min-height: 44px; }
+  .header-inner {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-areas: "logo contact" "nav nav";
+    gap: 4px 16px;
+  }
+  .header-logo { grid-area: logo; }
+  .header-nav {
+    grid-area: nav;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0 16px;
+    text-align: start;
+  }
+  .header-nav > * { display: inline-flex; align-items: center; min-height: 44px; }
+  .contacts { grid-area: contact; }
   .animated-underline::after { transition: none; }
-  .header-video { padding-top: 10px; }
+  .header-video { padding-top: 12px; }
   .header-video-media { width: 80px; }
 }
 
@@ -722,6 +670,7 @@ body.viewer-open { overflow: hidden; }
 }
 @media (max-width: 768px) {
   :root { --case-cover-height: calc(100vw * 538 / 447); }
+  .page--case .site-header { position: relative; }
   .cases-grid { grid-template-columns: 1fr; row-gap: 40px; }
   .page--cases .filters { display: block !important; }
   .page--cases .controls { padding-inline: var(--page-padding); display: block; }
@@ -924,8 +873,11 @@ body.viewer-open { overflow: hidden; }
 html.intro-lock, html.intro-lock body { overflow: hidden; }
 
 @media (max-width: 768px) {
-  .hero { padding-top: 68px; }
-  .has-hero .site-header { padding-bottom: 16px; }
+  .hero { padding-top: 0; }
+  .has-hero .site-header { position: sticky; padding-bottom: 8px; }
+  .has-hero .header-inner { row-gap: 0; }
+  .has-hero .site-header .contacts { display: none; }
+  .has-hero .site-header .header-logo:focus-visible { opacity: 1; }
   .hero-composition {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "name" "description" "portrait";
@@ -944,10 +896,8 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
   .hero-corners i { transition: none; }
 }
 
-/* Пока открыты «Контакты» или мобильное меню — имя под ними */
-body.contacts-open .hero-name,
-body.menu-open .hero-name { z-index: 1; }
-body.menu-open .hero-corners i { z-index: 1; }
+/* Пока открыты контакты, имя под ними */
+body.contacts-open .hero-name { z-index: 1; }
 
 /* =========================================================
    Обо мне
@@ -1073,7 +1023,7 @@ body.menu-open .hero-corners i { z-index: 1; }
 }
 
 /* Последние проекты */
-.latest { scroll-margin-top: 84px; }
+.latest { scroll-margin-top: calc(var(--site-header-height, 76px) + 8px); }
 .latest-category-options {
   display: flex;
   flex-wrap: wrap;

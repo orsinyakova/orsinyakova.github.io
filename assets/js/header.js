@@ -1,5 +1,5 @@
 (() => {
-  // ----- Контакты (десктоп) -----
+  // ----- Контакты -----
   const btn = document.querySelector('.contacts-button');
   const dd = document.getElementById('contacts-dropdown');
   if (btn && dd) {
@@ -20,31 +20,12 @@
     });
   }
 
-  // ----- Мобильное меню -----
-  const mBtn = document.querySelector('.menu-button');
-  const overlay = document.getElementById('mobile-menu');
-  if (mBtn && overlay) {
-    const label = mBtn.querySelector('span');
-    const set = (open) => {
-      mBtn.setAttribute('aria-expanded', String(open));
-      overlay.classList.toggle('is-open', open);
-      document.body.classList.toggle('menu-open', open);
-      label.textContent = open ? 'Закрыть' : 'Меню';
-      updateFloat();
-    };
-    mBtn.addEventListener('click', () => set(mBtn.getAttribute('aria-expanded') !== 'true'));
-    overlay.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && overlay.classList.contains('is-open')) { set(false); mBtn.focus(); }
-    });
-
-    // Кнопка «Меню» остаётся на экране при прокрутке
-    const updateFloat = () => {
-      const open = overlay.classList.contains('is-open');
-      mBtn.classList.toggle('is-floating', open || window.scrollY > 15);
-    };
-    window.addEventListener('scroll', updateFloat, { passive: true });
-    updateFloat();
+  const homeHeader = document.querySelector('.has-hero .site-header');
+  if (homeHeader) {
+    // Якорь «Портфолио» учитывает высоту шапки после переноса пунктов.
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--site-header-height', `${homeHeader.offsetHeight}px`);
+    }).observe(homeHeader);
   }
 
   // ----- Видео: без автоплея при «уменьшить движение» -----
