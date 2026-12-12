@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=blue">
   <meta name="theme-color" content="#f9f9f9">
   <link rel="preload" href="assets/fonts/InterTight-Variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=case-grid">
+  <link rel="stylesheet" href="assets/css/style.css?v=visible-categories">
 </head>
 <body>
   <div class="page has-hero">
@@ -166,13 +166,7 @@
 
     <main class="main" id="main">
       <section class="latest" id="projects" aria-label="Портфолио">
-        <div class="latest-category-picker" data-latest-category-picker hidden>
-          <button type="button" class="latest-category-toggle" data-latest-category-toggle aria-expanded="false" aria-controls="latest-category-options">
-            <span data-latest-category-label></span>
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="latest-category-options" id="latest-category-options" role="group" aria-label="Категории проектов" data-latest-category-options hidden></div>
-        </div>
+        <div class="latest-category-options" role="group" aria-label="Категории проектов" data-latest-category-options></div>
         <div class="latest-grid" id="latest-grid" data-latest-projects></div>
         <p class="latest-status" role="status" data-latest-status></p>
       </section>
@@ -198,7 +192,7 @@
   </div>
   <script src="assets/js/header.js" defer></script>
   <script src="assets/js/works.js?v=7f59b8b5aa625351" defer></script>
-  <script src="assets/js/cases.js?v=case-story" defer></script>
+  <script src="assets/js/cases.js?v=visible-categories" defer></script>
   <script src="assets/js/gallery.js?v=project-tabs" defer></script>
   <script src="assets/js/hero.js?v=editable-intro" defer></script>
 </body>
