@@ -1,0 +1,128 @@
+.page--story .site-header {
+  position: relative;
+  padding-top: max(16px, env(safe-area-inset-top, 0px));
+}
+
+.case.story {
+  --story-space: 96px;
+  --story-gap: 24px;
+  display: grid;
+  gap: var(--story-space);
+  min-height: 0;
+  padding: 48px var(--page-padding) 64px;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--story-gap);
+}
+
+.story-hero,
+.story-chapter {
+  display: grid;
+  gap: 32px;
+}
+
+.story-head { align-items: end; }
+
+.story-title {
+  grid-column: span 8;
+  margin: 0;
+  font-size: clamp(40px, 5.4vw, 80px);
+  font-weight: var(--fw);
+  line-height: 1;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.story-intro {
+  grid-column: span 4;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.story-heading {
+  grid-column: span 6;
+  margin: 0;
+  font-size: clamp(32px, 3.2vw, 48px);
+  font-weight: var(--fw);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+}
+
+.story-copy {
+  grid-column: span 6;
+  max-width: 56ch;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.story-intro p + p,
+.story-copy p + p { margin-top: 16px; }
+
+.story-art {
+  display: grid;
+  gap: var(--story-gap);
+}
+
+.story-art--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.story-figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.story-media {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.story-cover {
+  aspect-ratio: 7 / 3;
+  object-fit: cover;
+}
+
+.story-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.story-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+@media (max-width: 768px) {
+  .case.story {
+    --story-space: 64px;
+    --story-gap: 16px;
+    padding-block: 32px 48px;
+  }
+
+  .story-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .story-hero,
+  .story-chapter { gap: 24px; }
+
+  .story-title,
+  .story-intro,
+  .story-heading,
+  .story-copy { grid-column: 1 / -1; }
+
+  .story-title { text-wrap: wrap; }
+  .story-copy,
+  .story-intro { font-size: 18px; line-height: 24px; }
+
+  .story-art--pair { grid-template-columns: 1fr; }
+  .story-cover { aspect-ratio: 3 / 2; }
+}

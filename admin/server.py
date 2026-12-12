@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'content', 'data.json')
 WORKS_JS = os.path.join(ROOT, 'assets', 'js', 'works.js')
 PORT = int(os.environ.get('PORT', 8800))
-SERVER_VERSION = 6
+SERVER_VERSION = 7
 COVER_DIR = 'assets/works/covers'
 COVER_PATH = re.compile(r'assets/works/covers/[0-9a-f]{64}\.webp')
 LOCK = threading.Lock()
@@ -90,9 +90,10 @@ def compile_works(data):
             'title': nbsp(p['title']), 'client': nbsp(p.get('client', '')), 'year': p.get('year', ''),
             'cats': p.get('cats', []), 'services': p.get('services', []), 'text': nbsp(p.get('text', '')),
             'site': p.get('site', ''), 'brandColor': p.get('brandColor', '#2a2a2a'),
-            'media': {m['id']: {k: m[k] for k in ('type', 'src', 'thumb', 'w', 'h') if k in m} for m in p.get('media', [])},
+            'media': {m['id']: {k: m[k] for k in ('type', 'src', 'thumb', 'w', 'h', 'alt') if k in m} for m in p.get('media', [])},
             'case': None if not c.get('enabled') else {
                 'cover': c.get('cover'), 'lead': nbsp(c.get('lead', '')),
+                **({'layout': c['layout']} if c.get('layout') else {}),
                 'blocks': [
                     {'type': 'text', 'title': nbsp(b.get('title', '')), 'text': nbsp(b.get('text', ''))} if b['type'] == 'text'
                     else {'type': 'media', 'cols': int(b.get('cols', 1)), 'items': b.get('items', [])}

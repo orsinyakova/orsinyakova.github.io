@@ -13,7 +13,7 @@
   };
   const mediaTag = (m, cls = '', opts = '') => !m ? '' : m.type === 'video'
     ? `<video class="${cls}" src="${esc(m.src)}" poster="${esc(m.thumb)}" muted loop playsinline ${reduce ? '' : 'autoplay'} ${opts}></video>`
-    : `<img class="${cls}" src="${esc(m.src)}" alt="" width="${m.w}" height="${m.h}" ${opts}>`;
+    : `<img class="${cls}" src="${esc(m.src)}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" ${opts}>`;
   const brand = (p) => `<span class="brand-mark" style="background:${esc(p.brandColor || '#2a2a2a')};color:${darkText(p.brandColor) ? '#0a0a0a' : '#e5e5e5'}" aria-hidden="true">${esc(initial(p.client || p.title))}</span>`;
 
   const latest = document.querySelector('[data-latest-projects]');
@@ -146,6 +146,51 @@
     });
   }
 
+  function renderStory(root, project, cover, nextId) {
+    const paragraphs = (text) => paras(text).map((part) => `<p>${esc(part)}</p>`).join('');
+    const figure = (media, isCover = false) => `<figure class="story-figure">${mediaTag(
+      media, isCover ? 'story-media story-cover' : 'story-media',
+      isCover ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'
+    )}</figure>`;
+
+    const chapters = [];
+    for (const block of project.case.blocks) {
+      if (block.type === 'text' || !chapters.length) {
+        chapters.push({ title: block.title, text: block.text, rows: [] });
+      }
+      if (block.type === 'media') {
+        const media = block.items.map((id) => project.media[id]).filter(Boolean);
+        if (media.length) chapters.at(-1).rows.push(media);
+      }
+    }
+
+    root.closest('.page').classList.add('page--story');
+    root.classList.add('story');
+    root.innerHTML = `
+      <section class="story-hero" aria-labelledby="story-title">
+        <div class="story-head story-grid">
+          <h1 class="story-title" id="story-title">${esc(project.title)}</h1>
+          ${project.case.lead ? `<div class="story-intro">${paragraphs(project.case.lead)}</div>` : ''}
+        </div>
+        ${cover ? figure(cover, true) : ''}
+      </section>
+      ${chapters.map(({ title, text, rows }, index) => `
+        <section class="story-chapter"${title ? ` aria-labelledby="story-chapter-${index}"` : ''}>
+          ${title || text ? `<div class="story-grid">
+            ${title ? `<h2 class="story-heading" id="story-chapter-${index}">${esc(title)}</h2>` : ''}
+            ${text ? `<div class="story-copy">${paragraphs(text)}</div>` : ''}
+          </div>` : ''}
+          ${rows.map((row) => `<div class="story-art${row.length > 1 ? ' story-art--pair' : ''}">
+            ${row.map((media) => figure(media)).join('')}
+          </div>`).join('')}
+        </section>`).join('')}
+      <nav class="story-footer" aria-label="Навигация по проектам">
+        <a href="index.html#projects">← Все проекты</a>
+        ${project.site ? `<a href="${esc(project.site)}" target="_blank" rel="noopener">Сайт проекта ↗</a>` : ''}
+        ${nextId ? `<a href="case.html?p=${encodeURIComponent(nextId)}" target="_blank" rel="noopener">Следующий кейс ↗</a>` : ''}
+      </nav>`;
+  }
+
   // ---------- Страница кейса ----------
   const root = document.querySelector('[data-case]');
   if (root) {
@@ -162,6 +207,13 @@
     const c = p.case;
     document.title = `${p.title.replace(/ /g, ' ')} — Оля Синякова`;
     const cover = p.media[c.cover] || Object.values(p.media)[0];
+    const nextId = ORDER.length > 1 ? ORDER[(ORDER.indexOf(id) + 1) % ORDER.length] : null;
+    const next = P[nextId];
+    if (c.layout === 'story') {
+      renderStory(root, p, cover, nextId);
+      return;
+    }
+
     const field = (label, value) => value ? `<div class="case-field"><p class="caption meta-label-like">${label}</p><div class="case-field-value">${value}</div></div>` : '';
     const services = (p.services || []).map((s) => `<span>${esc(s)}</span>`).join('');
     const meta = `
@@ -181,10 +233,6 @@
       return `<div class="case-row" style="--cols:${Math.min(b.cols || 1, items.length)}">${items.map((m) =>
         `<figure class="case-fig">${mediaTag(m, 'case-media', 'loading="lazy"')}</figure>`).join('')}</div>`;
     }).join('');
-
-    const idx = ORDER.indexOf(id);
-    const nextId = ORDER[(idx + 1) % ORDER.length];
-    const next = nextId && nextId !== id ? P[nextId] : null;
 
     root.innerHTML = `
       <div class="case-cover" aria-hidden="true">${mediaTag(cover, 'case-cover-media')}</div>
