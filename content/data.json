@@ -497,18 +497,40 @@
         {
           "id": "04",
           "type": "image",
-          "src": "assets/works/chalavek-i-kon-04.webp",
+          "src": "assets/works/chalavek-i-kon-menu-hd.webp",
           "thumb": "assets/works/chalavek-i-kon-04-sm.webp",
-          "w": 1680,
-          "h": 1120,
+          "w": 3840,
+          "h": 2560,
           "gallery": true,
           "hero": false,
           "alt": "Меню кафе «Чалавек и конь» с тёмно-синими заголовками разделов и логотипом на обложке."
+        },
+        {
+          "id": "cover-hd",
+          "type": "image",
+          "src": "assets/works/chalavek-i-kon-cover-hd.webp",
+          "thumb": "assets/works/chalavek-i-kon-01-sm.webp",
+          "w": 2800,
+          "h": 1200,
+          "gallery": false,
+          "hero": false,
+          "alt": "Логотип «Чалавек и конь», упаковка с конным узором и карточки на коричневом фоне."
+        },
+        {
+          "id": "product-hd",
+          "type": "image",
+          "src": "assets/works/chalavek-i-kon-product-hd.webp",
+          "thumb": "assets/works/chalavek-i-kon-product-hd.webp",
+          "w": 2800,
+          "h": 1200,
+          "gallery": false,
+          "hero": false,
+          "alt": "Крупный план упаковки с узором из стремян и всадников, карточка с логотипом и карта лояльности."
         }
       ],
       "case": {
         "enabled": true,
-        "cover": "01",
+        "cover": "cover-hd",
         "lead": "Кофе для всадника, угощение для лошади. Я разработала айдентику кафе-пекарни при конном клубе в Беларуси.",
         "blocks": [
           {
@@ -528,6 +550,13 @@
             "type": "text",
             "title": "Айдентика в кафе",
             "text": "На вывеске — логотип на тёмно-синем фоне. В меню синие плашки выделяют разделы, а на светлой упаковке виден конный узор. Одни и те же элементы связывают то, что гость видит у входа и забирает с собой."
+          },
+          {
+            "type": "media",
+            "cols": 1,
+            "items": [
+              "product-hd"
+            ]
           },
           {
             "type": "media",

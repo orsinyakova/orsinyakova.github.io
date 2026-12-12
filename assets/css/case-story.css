@@ -124,5 +124,5 @@
   .story-intro { font-size: 18px; line-height: 24px; }
 
   .story-art--pair { grid-template-columns: 1fr; }
-  .story-cover { aspect-ratio: 3 / 2; }
+  .story-cover { aspect-ratio: auto 3 / 2; }
 }
