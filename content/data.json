@@ -526,6 +526,16 @@
           "gallery": false,
           "hero": false,
           "alt": "Крупный план упаковки с узором из стремян и всадников, карточка с логотипом и карта лояльности."
+        },
+        {
+          "id": "card-preview",
+          "gallery": false,
+          "hero": false,
+          "type": "image",
+          "src": "assets/works/covers/e2db282e41b3c4e539a90336632f185f74245a6ca23d090b9b0393c38eb49a91.webp",
+          "thumb": "assets/works/covers/e2db282e41b3c4e539a90336632f185f74245a6ca23d090b9b0393c38eb49a91.webp",
+          "w": 1200,
+          "h": 1200
         }
       ],
       "case": {
