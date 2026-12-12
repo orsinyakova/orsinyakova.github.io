@@ -124,6 +124,8 @@ button { font: inherit; color: inherit; }
 }
 .header-logo { justify-self: start; }
 
+.header-navigation { display: grid; min-width: 0; }
+.header-nav-toggle { display: none; }
 .header-nav {
   width: min(100%, 768px);
   justify-self: center;
@@ -151,7 +153,7 @@ button { font: inherit; color: inherit; }
   .project-cta:hover, .project-cta:focus-visible { background: var(--color-accent-hover); }
 }
 .pill-chevron { flex-shrink: 0; transition: transform .2s var(--hover-ease); }
-.contacts-button[aria-expanded="true"] .pill-chevron { transform: rotate(180deg); }
+:is(.contacts-button, .header-nav-toggle)[aria-expanded="true"] .pill-chevron { transform: rotate(180deg); }
 
 /* Выпадающее окно контактов */
 .dropdown {
@@ -221,25 +223,58 @@ button { font: inherit; color: inherit; }
   .mobile-only { display: flex; }
   .site-header { padding-top: max(16px, env(safe-area-inset-top, 0px)); }
   .header-inner {
-    grid-template-columns: minmax(0, 1fr) max-content;
-    grid-template-areas: "logo contact" "nav nav";
-    gap: 4px 16px;
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) max-content max-content;
+    grid-template-areas: "logo navigation contact";
+    gap: 8px;
   }
   .header-logo { grid-area: logo; }
+  .header-navigation { grid-area: navigation; justify-self: end; }
+  .header-nav-toggle {
+    display: inline-flex;
+    min-height: 44px;
+    padding: 8px 12px 8px 16px;
+    gap: 4px;
+    background: var(--color-surface);
+  }
+  .header-nav-toggle[aria-expanded="true"] { background: var(--color-surface-hover); }
+  .site-header.is-nav-open { z-index: 300; }
   .header-nav {
-    grid-area: nav;
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 0 16px;
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: var(--page-padding);
+    width: min(240px, calc(100% - var(--page-padding) * 2));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 8px;
+    border-radius: 16px;
+    background: var(--color-bg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
     text-align: start;
   }
-  .header-nav > * { display: inline-flex; align-items: center; min-height: 44px; }
+  .header-nav.is-open { display: grid; }
+  .header-nav > * {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 24px;
+    background: var(--color-surface);
+  }
+  .header-nav > [aria-current] { background: var(--color-accent); color: #fff; }
   .contacts { grid-area: contact; }
   .animated-underline::after { transition: none; }
   .header-video { padding-top: 12px; }
   .header-video-media { width: 80px; }
+}
+
+@media (max-width: 384px) {
+  .header-inner {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-areas: "logo navigation" "contact contact";
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -875,7 +910,10 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
 @media (max-width: 768px) {
   .hero { padding-top: 0; }
   .has-hero .site-header { position: sticky; padding-bottom: 8px; }
-  .has-hero .header-inner { row-gap: 0; }
+  .has-hero .header-inner {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-areas: "logo navigation";
+  }
   .has-hero .site-header .contacts { display: none; }
   .has-hero .site-header .header-logo:focus-visible { opacity: 1; }
   .hero-composition {

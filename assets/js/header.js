@@ -20,9 +20,36 @@
     });
   }
 
+  const navToggle = document.querySelector('.header-nav-toggle');
+  const nav = document.getElementById('header-nav');
+  if (navToggle && nav) {
+    const header = navToggle.closest('.site-header');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    const setNav = (open) => {
+      navToggle.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+      header.classList.toggle('is-nav-open', open);
+    };
+    navToggle.addEventListener('click', () => setNav(!nav.classList.contains('is-open')));
+    btn?.addEventListener('click', () => setNav(false));
+    nav.addEventListener('click', (event) => {
+      if (mobile.matches && event.target.closest('a')) setNav(false);
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (nav.classList.contains('is-open') && !nav.contains(event.target) && !navToggle.contains(event.target)) setNav(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        setNav(false);
+        navToggle.focus();
+      }
+    });
+    mobile.addEventListener('change', () => setNav(false));
+  }
+
   const homeHeader = document.querySelector('.has-hero .site-header');
   if (homeHeader) {
-    // Якорь «Портфолио» учитывает высоту шапки после переноса пунктов.
+    // Якорь «Портфолио» учитывает высоту шапки.
     new ResizeObserver(() => {
       document.documentElement.style.setProperty('--site-header-height', `${homeHeader.offsetHeight}px`);
     }).observe(homeHeader);
