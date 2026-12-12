@@ -23,28 +23,59 @@
   const navToggle = document.querySelector('.header-nav-toggle');
   const nav = document.getElementById('header-nav');
   if (navToggle && nav) {
-    const header = navToggle.closest('.site-header');
     const mobile = window.matchMedia('(max-width: 768px)');
-    const setNav = (open) => {
-      navToggle.setAttribute('aria-expanded', String(open));
-      nav.classList.toggle('is-open', open);
-      header.classList.toggle('is-nav-open', open);
-    };
-    navToggle.addEventListener('click', () => setNav(!nav.classList.contains('is-open')));
-    btn?.addEventListener('click', () => setNav(false));
-    nav.addEventListener('click', (event) => {
-      if (mobile.matches && event.target.closest('a')) setNav(false);
+    const menu = document.createElement('dialog');
+    menu.id = 'mobile-menu';
+    menu.className = 'mobile-menu';
+    menu.setAttribute('aria-label', 'Меню');
+
+    const bar = document.createElement('div');
+    bar.className = 'mobile-menu-bar';
+    const logo = navToggle.closest('.site-header').querySelector('.header-logo');
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'pill interactive-pill mobile-menu-close';
+    close.textContent = 'Закрыть';
+    close.setAttribute('autofocus', '');
+    bar.append(logo.cloneNode(true), close);
+
+    const mobileNav = nav.cloneNode(true);
+    mobileNav.removeAttribute('id');
+    mobileNav.className = 'mobile-menu-nav';
+    menu.append(bar, mobileNav);
+
+    const telegram = dd?.querySelector('a[href^="https://t.me/"]');
+    if (telegram) {
+      const action = telegram.cloneNode();
+      action.className = 'pill interactive-pill project-cta mobile-menu-cta';
+      action.textContent = 'Обсудить проект';
+      menu.append(action);
+    }
+    document.body.append(menu);
+
+    navToggle.addEventListener('click', () => {
+      navToggle.focus({ preventScroll: true });
+      menu.showModal();
+      navToggle.setAttribute('aria-expanded', 'true');
+      document.documentElement.classList.add('mobile-menu-open');
     });
-    document.addEventListener('pointerdown', (event) => {
-      if (nav.classList.contains('is-open') && !nav.contains(event.target) && !navToggle.contains(event.target)) setNav(false);
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
-        setNav(false);
-        navToggle.focus();
+    close.addEventListener('click', () => menu.close());
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        menu.close();
       }
     });
-    mobile.addEventListener('change', () => setNav(false));
+    menu.addEventListener('click', (event) => {
+      if (event.target.closest('a')) menu.close();
+    });
+    menu.addEventListener('close', () => {
+      navToggle.setAttribute('aria-expanded', 'false');
+      document.documentElement.classList.remove('mobile-menu-open');
+    });
+    mobile.addEventListener('change', () => {
+      if (!mobile.matches && menu.open) menu.close();
+    });
   }
 
   const homeHeader = document.querySelector('.has-hero .site-header');
