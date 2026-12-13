@@ -35,6 +35,7 @@
   const letters = [...nameEl.querySelectorAll('.hero-letter')];
   const line2 = nameEl.querySelector('.hero-line--2');
   const fit = () => {
+    nameEl.style.transform = '';
     nameEl.style.setProperty('--hero-size', '100px');
     const avail = nameEl.clientWidth;
     const w = line2.getBoundingClientRect().width;
@@ -47,7 +48,6 @@
   const logo = () => [...document.querySelectorAll('.site-header .header-logo')].find((el) => el.offsetParent !== null);
   let base = null;
   const measure = () => {
-    nameEl.style.transform = '';
     const n = nameEl.getBoundingClientRect();
     const l = logo().getBoundingClientRect();
     const firstLetter = letters[0].getBoundingClientRect();
@@ -57,10 +57,11 @@
       originX: n.left, originY: n.top + window.scrollY,
       tx: l.left, ty: l.top,
       scale: parseFloat(getComputedStyle(logo()).fontSize) / parseFloat(getComputedStyle(nameEl).fontSize) * 1.04,
-      range: Math.max(260, n.height * 0.9),
+      range: mqMobile.matches ? Math.max(144, Math.min(224, n.height)) : Math.max(260, n.height * 0.9),
     };
   };
   const ease = (t) => 1 - Math.pow(1 - t, 3);
+  const mix = (from, to, p) => from + (to - from) * p;
   const header = document.querySelector('.site-header');
   let lastLogo = null, lastSolid = null, ticking = false;
   const setLogo = (v) => { if (v !== lastLogo) { lastLogo = v; header.style.setProperty('--logo-o', v); } };
@@ -71,26 +72,38 @@
     if (!base || !hero.classList.contains('is-revealed')) return;
     const s = window.scrollY;
     const p = Math.min(1, Math.max(0, s / base.range));
-    const e = ease(p);
     if (reduce) {
       nameEl.style.opacity = String(1 - p);
       setLogo(p > 0.6 ? '1' : '0');
       return;
     }
-    const sc = 1 + (base.scale - 1) * e;
-    // где «О» окажется без трансформации на этом скролле
-    const curX = base.x0, curY = base.y0 - s;
-    const ox = base.originX, oy = base.originY - s;
-    // позиция «О» после масштабирования от левого верха блока
-    const scaledX = ox + (curX - ox) * sc, scaledY = oy + (curY - oy) * sc;
-    const dx = (base.tx - scaledX) * e, dy = (base.ty - scaledY) * e;
     if (p >= 1) {
-      // имя уже ушло — дальше ничего не трогаем, чтобы не грузить прокрутку
+      // Имя уже в логотипе, повторно обновлять его при скролле не нужно.
       if (nameEl.dataset.gone !== '1') { nameEl.dataset.gone = '1'; nameEl.style.opacity = '0'; nameEl.style.visibility = 'hidden'; }
       setLogo('1');
       return;
     }
     if (nameEl.dataset.gone === '1') { nameEl.dataset.gone = ''; nameEl.style.visibility = ''; }
+
+    if (mqMobile.matches) {
+      const scale = mix(1, base.scale, p);
+      // Сначала считаем путь в координатах экрана, затем компенсируем прокрутку.
+      const x = mix(base.x0, base.tx, p) - (base.originX + (base.x0 - base.originX) * scale);
+      const y = mix(base.y0, base.ty, p) - (base.originY - Math.max(0, s) + (base.y0 - base.originY) * scale);
+      const fadeProgress = Math.max(0, (p - 0.72) / 0.28);
+      const fade = fadeProgress * fadeProgress * (3 - 2 * fadeProgress);
+      nameEl.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+      nameEl.style.opacity = String(1 - fade);
+      setLogo(String(fade));
+      return;
+    }
+
+    const e = ease(p);
+    const sc = 1 + (base.scale - 1) * e;
+    // Где «О» окажется после масштабирования и прокрутки.
+    const scaledX = base.originX + (base.x0 - base.originX) * sc;
+    const scaledY = base.originY - s + (base.y0 - base.originY) * sc;
+    const dx = (base.tx - scaledX) * e, dy = (base.ty - scaledY) * e;
     nameEl.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${sc.toFixed(4)})`;
     nameEl.style.opacity = p < 0.82 ? '1' : String(Math.max(0, 1 - (p - 0.82) / 0.18));
     setLogo(p < 0.8 ? '0' : String(Math.min(1, (p - 0.8) / 0.2).toFixed(2)));
