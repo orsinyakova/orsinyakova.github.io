@@ -453,6 +453,173 @@
       }
     },
     {
+      "id": "rebellion-china-training-camp",
+      "title": "Rébellion China Training Camp",
+      "client": "Rébellion Sports",
+      "year": "",
+      "cats": [
+        "identity"
+      ],
+      "services": [
+        "Векторная отрисовка",
+        "Подготовка к печати"
+      ],
+      "text": "Графика для лонгсливов Rébellion China Training Camp. Я воспроизвела рисунок дракона по выбранному референсу, перевела его в вектор и подготовила макет к печати.",
+      "site": "",
+      "visible": true,
+      "brandColor": "#e43549",
+      "media": [
+        {
+          "id": "cover",
+          "type": "image",
+          "src": "assets/works/rebellion-china-training-camp-cover.webp",
+          "thumb": "assets/works/rebellion-china-training-camp-cover-sm.webp",
+          "w": 2400,
+          "h": 1600,
+          "gallery": true,
+          "hero": false,
+          "alt": "Участники тренировочного лагеря в белых лонгсливах с рисунком красного дракона на спине."
+        },
+        {
+          "id": "dragon",
+          "type": "image",
+          "src": "assets/works/rebellion-china-training-camp-dragon.webp",
+          "thumb": "assets/works/rebellion-china-training-camp-dragon-sm.webp",
+          "w": 1500,
+          "h": 1200,
+          "gallery": true,
+          "hero": false,
+          "alt": "Отрисованный в векторе красный дракон с золотистыми деталями и надписью Rébellion Sports."
+        },
+        {
+          "id": "wordmark",
+          "type": "image",
+          "src": "assets/works/rebellion-china-training-camp-wordmark.webp",
+          "thumb": "assets/works/rebellion-china-training-camp-wordmark-sm.webp",
+          "w": 1500,
+          "h": 1200,
+          "gallery": true,
+          "hero": false,
+          "alt": "Красная надпись Rébellion China Training Camp из векторного макета."
+        },
+        {
+          "id": "front-back",
+          "type": "image",
+          "src": "assets/works/rebellion-china-training-camp-front-back.webp",
+          "thumb": "assets/works/rebellion-china-training-camp-front-back-sm.webp",
+          "w": 1600,
+          "h": 2400,
+          "gallery": true,
+          "hero": false,
+          "alt": "Два лонгслива Rébellion спереди и сзади: красный логотип и крупный принт с драконом."
+        },
+        {
+          "id": "print-detail",
+          "type": "image",
+          "src": "assets/works/rebellion-china-training-camp-print-detail.webp",
+          "thumb": "assets/works/rebellion-china-training-camp-print-detail-sm.webp",
+          "w": 1600,
+          "h": 2400,
+          "gallery": true,
+          "hero": false,
+          "alt": "Крупный план напечатанного дракона и надписи China Training Camp на спортивной ткани."
+        },
+        {
+          "id": "team",
+          "type": "image",
+          "src": "assets/works/rebellion-china-training-camp-team.webp",
+          "thumb": "assets/works/rebellion-china-training-camp-team-sm.webp",
+          "w": 1600,
+          "h": 2400,
+          "gallery": false,
+          "hero": false,
+          "alt": "Шесть участников тренировочного лагеря в одинаковых лонгсливах Rébellion."
+        },
+        {
+          "id": "back",
+          "type": "image",
+          "src": "assets/works/rebellion-china-training-camp-back.webp",
+          "thumb": "assets/works/rebellion-china-training-camp-back-sm.webp",
+          "w": 1600,
+          "h": 2400,
+          "gallery": false,
+          "hero": false,
+          "alt": "Лонгслив с драконом на спине на фоне современной архитектуры."
+        },
+        {
+          "id": "running",
+          "type": "image",
+          "src": "assets/works/rebellion-china-training-camp-running.webp",
+          "thumb": "assets/works/rebellion-china-training-camp-running-sm.webp",
+          "w": 2400,
+          "h": 1600,
+          "gallery": true,
+          "hero": false,
+          "alt": "Две спортсменки бегут на фоне городской архитектуры в лучах солнца."
+        },
+        {
+          "id": "card-preview",
+          "type": "image",
+          "src": "assets/works/rebellion-china-training-camp-card.webp",
+          "thumb": "assets/works/rebellion-china-training-camp-card.webp",
+          "w": 1200,
+          "h": 1200,
+          "gallery": false,
+          "hero": false,
+          "alt": "Детали красного дракона на белой ткани в тёплом солнечном свете."
+        }
+      ],
+      "case": {
+        "enabled": true,
+        "cover": "cover",
+        "lead": "Графика для лонгсливов тренировочного лагеря Rébellion в Китае. Векторная отрисовка дракона и подготовка макета к печати на ткани.",
+        "layout": "story",
+        "blocks": [
+          {
+            "type": "text",
+            "title": "От референса к вектору",
+            "text": "Заказчик прислал несколько рисунков, которые ему нравились. Я выбрала наиболее подходящий вариант и воспроизвела дракона в векторе, сохранив детали рисунка и характер его линий. Затем подготовила графику и надпись к печати."
+          },
+          {
+            "type": "media",
+            "cols": 2,
+            "items": [
+              "dragon",
+              "wordmark"
+            ]
+          },
+          {
+            "type": "text",
+            "title": "На готовых лонгсливах",
+            "text": "На спине — крупный рисунок дракона с надписью China Training Camp, на груди — красный логотип Rébellion. На фотографиях команды видно, как принт выглядит на ткани и в движении."
+          },
+          {
+            "type": "media",
+            "cols": 2,
+            "items": [
+              "front-back",
+              "print-detail"
+            ]
+          },
+          {
+            "type": "media",
+            "cols": 2,
+            "items": [
+              "team",
+              "back"
+            ]
+          },
+          {
+            "type": "media",
+            "cols": 1,
+            "items": [
+              "running"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "chalavek-i-kon",
       "title": "Чалавек и конь",
       "client": "Кафе-пекарня «Чалавек и конь»",
