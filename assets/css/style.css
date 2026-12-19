@@ -1,7 +1,8 @@
 /* ===== Шрифт ===== */
 @font-face {
   font-family: "Inter Tight";
-  src: url("../fonts/InterTight-Variable.ttf") format("truetype");
+  src: url("../fonts/InterTight-Variable.woff2") format("woff2"),
+       url("../fonts/InterTight-Variable.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -948,6 +949,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
     will-change: transform, opacity;
   }
   .hero-copy { display: grid; justify-items: start; gap: 24px; }
+  .hero-description { font-weight: 400; }
   .hero-contact { font-size: 16px; line-height: 20px; }
   .hero-portrait { width: min(84%, 360px); }
   .hero-corners i { width: 18px; height: 18px; }
