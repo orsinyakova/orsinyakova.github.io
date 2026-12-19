@@ -318,147 +318,12 @@
       }
     },
     {
-      "id": "koleso",
-      "title": "Джерси для велоклуба «Колесо»",
-      "client": "Альфа Велоклуб Колесо, Альфа-Банк",
-      "year": "",
-      "cats": [
-        "merch"
-      ],
-      "services": [
-        "Иллюстрация",
-        "Векторный паттерн",
-        "Производственная развёртка"
-      ],
-      "text": "«Альфа Велоклуб Колесо» — сообщество сотрудников и клиентов Альфа-Банка. Для гонки в Крылатском, организованной с ФВСР и Матч ТВ, я отрисовала фирменного кота и векторный паттерн и встроила графику в производственную развёртку. Кот выглядывает из заднего кармана джерси. Участники носят форму и после гонки — на коферайдах и тренировках.",
-      "site": "",
-      "visible": true,
-      "brandColor": "#ef3124",
-      "media": [
-        {
-          "id": "cover",
-          "type": "image",
-          "src": "assets/works/koleso-cover.webp",
-          "thumb": "assets/works/koleso-cover-sm.webp",
-          "w": 1332,
-          "h": 888,
-          "gallery": false,
-          "hero": false
-        },
-        {
-          "id": "cat-pocket",
-          "type": "image",
-          "src": "assets/works/koleso-cat-pocket.webp",
-          "thumb": "assets/works/koleso-cat-pocket-sm.webp",
-          "w": 1024,
-          "h": 1280,
-          "gallery": true,
-          "hero": false
-        },
-        {
-          "id": "video",
-          "type": "video",
-          "src": "assets/works/koleso-video.mp4",
-          "thumb": "assets/works/koleso-video-poster.webp",
-          "w": 960,
-          "h": 540,
-          "gallery": true,
-          "hero": false
-        },
-        {
-          "id": "pattern",
-          "type": "image",
-          "src": "assets/works/koleso-pattern.webp",
-          "thumb": "assets/works/koleso-pattern-sm.webp",
-          "w": 1027,
-          "h": 1280,
-          "gallery": true,
-          "hero": false
-        },
-        {
-          "id": "team",
-          "type": "image",
-          "src": "assets/works/koleso-team.webp",
-          "thumb": "assets/works/koleso-team-sm.webp",
-          "w": 1024,
-          "h": 1280,
-          "gallery": true,
-          "hero": false
-        },
-        {
-          "id": "megaphone",
-          "type": "image",
-          "src": "assets/works/koleso-megaphone.webp",
-          "thumb": "assets/works/koleso-megaphone-sm.webp",
-          "w": 1024,
-          "h": 1280,
-          "gallery": true,
-          "hero": false
-        },
-        {
-          "id": "card-preview",
-          "gallery": false,
-          "hero": false,
-          "type": "image",
-          "src": "assets/works/covers/86e2d6600dab56b1e2805eb03835d508f8238004d7cadacc106d49b5b5b0ab2d.webp",
-          "thumb": "assets/works/covers/86e2d6600dab56b1e2805eb03835d508f8238004d7cadacc106d49b5b5b0ab2d.webp",
-          "w": 800,
-          "h": 1200
-        }
-      ],
-      "case": {
-        "enabled": true,
-        "cover": "cover",
-        "lead": "«Альфа Велоклуб Колесо» — спортивное сообщество сотрудников и клиентов Альфа-Банка. Я подготовила дизайн джерси для гонки на велотрассе в Крылатском, организованной совместно с Федерацией велосипедного спорта России и Матч ТВ.",
-        "blocks": [
-          {
-            "type": "text",
-            "title": "Задача",
-            "text": "Дизайн джерси придумала команда велоклуба при помощи ИИ. Нужно было превратить идею в форму, которую можно отдать в производство."
-          },
-          {
-            "type": "media",
-            "cols": 2,
-            "items": [
-              "team",
-              "megaphone"
-            ]
-          },
-          {
-            "type": "text",
-            "title": "Что сделала",
-            "text": "Отрисовала фирменного кота и векторный паттерн и встроила графику в производственную развёртку с учётом непрокрашиваемых деталей и размерного ряда. Кота разместила так, будто он выглядывает из заднего кармана джерси."
-          },
-          {
-            "type": "media",
-            "cols": 2,
-            "items": [
-              "cat-pocket",
-              "pattern"
-            ]
-          },
-          {
-            "type": "text",
-            "title": "Результат",
-            "text": "Форма стала не разовым корпоративным мерчем: участники продолжают носить её на коферайдах и обычных тренировках."
-          },
-          {
-            "type": "media",
-            "cols": 1,
-            "items": [
-              "video"
-            ]
-          }
-        ]
-      }
-    },
-    {
       "id": "rebellion-china-training-camp",
       "title": "Rébellion China Training Camp",
       "client": "Rébellion Sports",
       "year": "",
       "cats": [
-        "identity"
+        "merch"
       ],
       "services": [
         "Векторная отрисовка",
@@ -614,6 +479,141 @@
             "cols": 1,
             "items": [
               "running"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "koleso",
+      "title": "Джерси для велоклуба «Колесо»",
+      "client": "Альфа Велоклуб Колесо, Альфа-Банк",
+      "year": "",
+      "cats": [
+        "merch"
+      ],
+      "services": [
+        "Иллюстрация",
+        "Векторный паттерн",
+        "Производственная развёртка"
+      ],
+      "text": "«Альфа Велоклуб Колесо» — сообщество сотрудников и клиентов Альфа-Банка. Для гонки в Крылатском, организованной с ФВСР и Матч ТВ, я отрисовала фирменного кота и векторный паттерн и встроила графику в производственную развёртку. Кот выглядывает из заднего кармана джерси. Участники носят форму и после гонки — на коферайдах и тренировках.",
+      "site": "",
+      "visible": true,
+      "brandColor": "#ef3124",
+      "media": [
+        {
+          "id": "cover",
+          "type": "image",
+          "src": "assets/works/koleso-cover.webp",
+          "thumb": "assets/works/koleso-cover-sm.webp",
+          "w": 1332,
+          "h": 888,
+          "gallery": false,
+          "hero": false
+        },
+        {
+          "id": "cat-pocket",
+          "type": "image",
+          "src": "assets/works/koleso-cat-pocket.webp",
+          "thumb": "assets/works/koleso-cat-pocket-sm.webp",
+          "w": 1024,
+          "h": 1280,
+          "gallery": true,
+          "hero": false
+        },
+        {
+          "id": "video",
+          "type": "video",
+          "src": "assets/works/koleso-video.mp4",
+          "thumb": "assets/works/koleso-video-poster.webp",
+          "w": 960,
+          "h": 540,
+          "gallery": true,
+          "hero": false
+        },
+        {
+          "id": "pattern",
+          "type": "image",
+          "src": "assets/works/koleso-pattern.webp",
+          "thumb": "assets/works/koleso-pattern-sm.webp",
+          "w": 1027,
+          "h": 1280,
+          "gallery": true,
+          "hero": false
+        },
+        {
+          "id": "team",
+          "type": "image",
+          "src": "assets/works/koleso-team.webp",
+          "thumb": "assets/works/koleso-team-sm.webp",
+          "w": 1024,
+          "h": 1280,
+          "gallery": true,
+          "hero": false
+        },
+        {
+          "id": "megaphone",
+          "type": "image",
+          "src": "assets/works/koleso-megaphone.webp",
+          "thumb": "assets/works/koleso-megaphone-sm.webp",
+          "w": 1024,
+          "h": 1280,
+          "gallery": true,
+          "hero": false
+        },
+        {
+          "id": "card-preview",
+          "gallery": false,
+          "hero": false,
+          "type": "image",
+          "src": "assets/works/covers/86e2d6600dab56b1e2805eb03835d508f8238004d7cadacc106d49b5b5b0ab2d.webp",
+          "thumb": "assets/works/covers/86e2d6600dab56b1e2805eb03835d508f8238004d7cadacc106d49b5b5b0ab2d.webp",
+          "w": 800,
+          "h": 1200
+        }
+      ],
+      "case": {
+        "enabled": true,
+        "cover": "cover",
+        "lead": "«Альфа Велоклуб Колесо» — спортивное сообщество сотрудников и клиентов Альфа-Банка. Я подготовила дизайн джерси для гонки на велотрассе в Крылатском, организованной совместно с Федерацией велосипедного спорта России и Матч ТВ.",
+        "blocks": [
+          {
+            "type": "text",
+            "title": "Задача",
+            "text": "Дизайн джерси придумала команда велоклуба при помощи ИИ. Нужно было превратить идею в форму, которую можно отдать в производство."
+          },
+          {
+            "type": "media",
+            "cols": 2,
+            "items": [
+              "team",
+              "megaphone"
+            ]
+          },
+          {
+            "type": "text",
+            "title": "Что сделала",
+            "text": "Отрисовала фирменного кота и векторный паттерн и встроила графику в производственную развёртку с учётом непрокрашиваемых деталей и размерного ряда. Кота разместила так, будто он выглядывает из заднего кармана джерси."
+          },
+          {
+            "type": "media",
+            "cols": 2,
+            "items": [
+              "cat-pocket",
+              "pattern"
+            ]
+          },
+          {
+            "type": "text",
+            "title": "Результат",
+            "text": "Форма стала не разовым корпоративным мерчем: участники продолжают носить её на коферайдах и обычных тренировках."
+          },
+          {
+            "type": "media",
+            "cols": 1,
+            "items": [
+              "video"
             ]
           }
         ]
